@@ -1,0 +1,51 @@
+<div th:fragment="sidebar(active)" class="fa-sidebar">
+  <div class="fa-brand">
+    <i class="fa-solid fa-futbol"></i>
+    <span>Football Academy</span>
+  </div>
+
+  <nav class="fa-nav">
+    <a th:classappend="${active}=='dashboard' ? 'active'" th:href="@{/admin/view/dashboard}">
+      <i class="fa-solid fa-gauge-high"></i><span>Dashboard</span>
+    </a>
+    <a th:classappend="${active}=='players' ? 'active'" th:href="@{/admin/view/players}">
+      <i class="fa-solid fa-people-group"></i><span>Players</span>
+    </a>
+    <a th:classappend="${active}=='trainers' ? 'active'" th:href="@{/admin/view/trainers}">
+      <i class="fa-solid fa-person-chalkboard"></i><span>Trainers</span>
+    </a>
+    <a th:classappend="${active}=='parents' ? 'active'" th:href="@{/admin/view/parents}">
+      <i class="fa-solid fa-user-group"></i><span>Parents</span>
+    </a>
+    <a th:classappend="${active}=='divisions' ? 'active'" th:href="@{/admin/view/divisions}">
+      <i class="fa-solid fa-layer-group"></i><span>Divisions</span>
+    </a>
+    <a th:classappend="${active}=='activities' ? 'active'" th:href="@{/admin/view/activities}">
+      <i class="fa-solid fa-calendar-check"></i><span>Activities</span>
+    </a>
+    <a th:classappend="${active}=='calendar' ? 'active'" th:href="@{/admin/view/calendar}">
+      <i class="fa-solid fa-calendar-days"></i><span>Calendar</span>
+    </a>
+    <a th:classappend="${active}=='payments' ? 'active'" th:href="@{/admin/view/payments}">
+      <i class="fa-solid fa-credit-card"></i><span>Payments</span>
+    </a>
+    <a th:classappend="${active}=='notifications' ? 'active'" th:href="@{/admin/view/notifications}">
+      <i class="fa-solid fa-bell"></i><span>Notifications</span>
+    </a>
+    <a th:classappend="${active}=='settings' ? 'active'" th:href="@{/admin/view/academy-info}">
+      <i class="fa-solid fa-gear"></i><span>Settings</span>
+    </a>
+
+    <div class="fa-nav-sep"></div>
+
+    <a class="danger" th:href="@{/admin/view/auth/logout}">
+      <i class="fa-solid fa-right-from-bracket"></i><span>Logout</span>
+    </a>
+  </nav>
+</div>
+
+
+
+
+
+

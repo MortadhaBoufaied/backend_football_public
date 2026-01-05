@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="admin/layout :: head(${pageTitle})"></head>
+<body>
+<div th:replace="admin/layout :: layout(~{::section})">
+  <section>
+    <div class="h5 mb-0">Chatbot Data</div>
+    <div class="text-muted small mb-3">Manage chatbot datasets.</div>
+    <div class="card fa-card">
+      <div class="card-body">
+        <div class="fa-empty-state">
+          <i class="fa-solid fa-screwdriver-wrench"></i>
+          <div class="fw-semibold">UI Ready</div>
+          <div class="text-muted">Connect this page to your REST endpoints.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+</body>
+</html>
+
+
+
+
+
+

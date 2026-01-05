@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{admin/layout :: layout(pageTitle='User Details', content=~{::content})}">
+<body>
+<th:block th:fragment="content">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <div>
+            <h4 class="mb-1">User Details</h4>
+            <p class="text-muted mb-0">View and manage user information</p>
+        </div>
+        <div>
+            <a th:href="@{/admin/users}" class="btn btn-outline-secondary me-2">
+                <i class="fas fa-arrow-left me-2"></i>Back to Users
+            </a>
+            <button class="btn btn-primary" onclick="editUser()">
+                <i class="fas fa-edit me-2"></i>Edit User
+            </button>
+        </div>
+    </div>
+
+    <div class="row">
+        <!-- User Profile -->
+        <div class="col-lg-4">
+            <div class="card">
+                <div class="card-body text-center">
+                    <div class="mb-3">
+                        <div class="bg-primary rounded-circle d-flex align-items-center justify-content-center text-white mx-auto"
+                             style="width: 100px; height: 100px; font-size: 2rem;">
+                            <span id="userInitial">U</span>
+                        </div>
+                    </div>
+                    <h4 id="userName">Loading...</h4>
+                    <p class="text-muted" id="userRole">-</p>
+                    <div class="badge bg-success" id="userStatus">Active</div>
+                </div>
+            </div>
+
+            <div class="card mt-4">
+                <div class="card-header">
+                    <h5 class="mb-0">Quick Actions</h5>
+                </div>
+                <div class="card-body">
+                    <div class="d-grid gap-2">
+                        <button class="btn btn-outline-primary" onclick="sendResetPassword()">
+                            <i class="fas fa-key me-2"></i>Send Password Reset
+                        </button>
+                        <button class="btn btn-outline-warning" onclick="toggleUserStatus()">
+                            <i class="fas fa-user-lock me-2"></i>Deactivate User
+                        </button>
+                        <button class="btn btn-outline-danger" id="deleteUserBtn">
+                            <i class="fas fa-trash me-2"></i>Delete User
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- User Details -->
+        <div class="col-lg-8">
+            <div class="card">
+                <div class="card-header">
+                    <h5 class="mb-0">Personal Information</h5>
+                </div>
+                <div class="card-body">
+                    <div class="row g-3">
+                        <div class="col-md-6">
+                            <label class="form-label fw-bold">Full Name</label>
+                            <p id="userFullName" class="form-control-plaintext">-</p>
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label fw-bold">Email</label>
+                            <p id="userEmail" class="form-control-plaintext">-</p>
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label fw-bold">Phone</label>
+                            <p id="userPhone" class="form-control-plaintext">-</p>
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label fw-bold">Date of Birth</label>
+                            <p id="userDob" class="form-control-plaintext">-</p>
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label fw-bold">User ID</label>
+                            <p id="userId" class="form-control-plaintext">-</p>
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label fw-bold">Member Since</label>
+                            <p id="userCreated" class="form-control-plaintext">-</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Role Specific Information -->
+            <div class="card mt-4" id="playerInfoCard" style="display: none;">
+                <div class="card-header">
+                    <h5 class="mb-0">Player Information</h5>
+                </div>
+                <div class="card-body">
+                    <div class="row g-3">
+                        <div class="col-md-4">
+                            <label class="form-label fw-bold">Position</label>
+                            <p id="playerPosition" class="form-control-plaintext">-</p>
+                        </div>
+                        <div class="col-md-4">
+                            <label class="form-label fw-bold">Age</label>
+                            <p id="playerAge" class="form-control-plaintext">-</p>
+                        </div>
+                        <div class="col-md-4">
+                            <label class="form-label fw-bold">Nationality</label>
+                            <p id="playerNationality" class="form-control-plaintext">-</p>
+                        </div>
+                        <div class="col-md-4">
+                            <label class="form-label fw-bold">Division</label>
+                            <p id="playerDivision" class="form-control-plaintext">-</p>
+                        </div>
+                        <div class="col-md-4">
+                            <label class="form-label fw-bold">Trainer</label>
+                            <p id="playerTrainer" class="form-control-plaintext">-</p>
+                        </div>
+                        <div class="col-md-4">
+                            <label class="form-label fw-bold">Payment Status</label>
+                            <p id="playerPayment" class="form-control-plaintext">-</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card mt-4" id="trainerInfoCard" style="display: none;">
+                <div class="card-header">
+                    <h5 class="mb-0">Trainer Information</h5>
+                </div>
+                <div class="card-body">
+                    <div class="row g-3">
+                        <div class="col-md-6">
+                            <label class="form-label fw-bold">Speciality</label>
+                            <p id="trainerSpeciality" class="form-control-plaintext">-</p>
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label fw-bold">License</label>
+                            <p id="trainerLicense" class="form-control-plaintext">-</p>
+                        </div>
+                        <div class="col-12">
+                            <label class="form-label fw-bold">Experience</label>
+                            <p id="trainerExperience" class="form-control-plaintext">-</p>
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label fw-bold">Assigned Players</label>
+                            <p id="trainerPlayers" class="form-control-plaintext">-</p>
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label fw-bold">Upcoming Activities</label>
+                            <p id="trainerActivities" class="form-control-plaintext">-</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Activity Log -->
+            <div class="card mt-4">
+                <div class="card-header d-flex justify-content-between align-items-center">
+                    <h5 class="mb-0">Recent Activity</h5>
+                    <button class="btn btn-sm btn-outline-secondary">View All</button>
+                </div>
+                <div class="card-body">
+                    <div class="table-responsive">
+                        <table class="table table-sm">
+                            <thead>
+                            <tr>
+                                <th>Date</th>
+                                <th>Activity</th>
+                                <th>Details</th>
+                            </tr>
+                            </thead>
+                            <tbody id="activityLog">
+                            <tr>
+                                <td colspan="3" class="text-center text-muted py-3">
+                                    <div class="loading-spinner"></div>
+                                    <p class="mt-2 mb-0">Loading activity log...</p>
+                                </td>
+                            </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            loadUserDetails();
+
+            // Setup delete button
+            document.getElementById('deleteUserBtn').addEventListener('click', function() {
+                AdminUtils.confirmAction('Are you sure you want to delete this user? This action cannot be undone.', function() {
+                    deleteUser();
+                });
+            });
+        });
+
+        async function loadUserDetails() {
+            try {
+                // Get user ID from URL or use a placeholder
+                const userId = getUserIdFromUrl();
+                const user = await AdminUtils.apiCall(`/admin/users/${userId}`);
+
+                if (user) {
+                    populateUserDetails(user);
+                    loadRoleSpecificInfo(user);
+                    loadActivityLog(userId);
+                }
+            } catch (error) {
+                console.error('Failed to load user details:', error);
+                AdminUtils.showError('Failed to load user details');
+            }
+        }
+
+        function getUserIdFromUrl() {
+            // Extract user ID from URL
+            const path = window.location.pathname;
+            const parts = path.split('/');
+            return parts[parts.length - 1];
+        }
+
+        function populateUserDetails(user) {
+            document.getElementById('userInitial').textContent = user.nom ? user.nom.charAt(0).toUpperCase() : 'U';
+            document.getElementById('userName').textContent = user.nom || 'N/A';
+            document.getElementById('userRole').textContent = user.mainRole || 'N/A';
+            document.getElementById('userFullName').textContent = user.nom || '-';
+            document.getElementById('userEmail').textContent = user.email || '-';
+            document.getElementById('userPhone').textContent = user.tel || '-';
+            document.getElementById('userDob').textContent = AdminUtils.formatDate(user.dateNaiss) || '-';
+            document.getElementById('userId').textContent = user.id || '-';
+            document.getElementById('userCreated').textContent = AdminUtils.formatDate(user.createdAt) || '-';
+        }
+
+        async function loadRoleSpecificInfo(user) {
+            if (user.mainRole === 'PLAYER') {
+                await loadPlayerInfo(user.id);
+            } else if (user.mainRole === 'TRAINER') {
+                await loadTrainerInfo(user.id);
+            }
+        }
+
+        async function loadPlayerInfo(userId) {
+            try {
+                const player = await AdminUtils.apiCall(`/players/${userId}`);
+                if (player) {
+                    document.getElementById('playerInfoCard').style.display = 'block';
+                    document.getElementById('playerPosition').textContent = player.position || '-';
+                    document.getElementById('playerAge').textContent = player.age || '-';
+                    document.getElementById('playerNationality').textContent = player.nationality || '-';
+                    document.getElementById('playerDivision').textContent = player.division?.nom || '-';
+                    document.getElementById('playerTrainer').textContent = player.trainer?.user?.nom || '-';
+                    document.getElementById('playerPayment').innerHTML = player.isPaid ?
+                        '<span class="badge bg-success">Paid</span>' :
+                        '<span class="badge bg-warning">Pending</span>';
+                }
+            } catch (error) {
+                console.error('Failed to load player info:', error);
+            }
+        }
+
+        async function loadTrainerInfo(userId) {
+            try {
+                const trainer = await AdminUtils.apiCall(`/trainers/${userId}`);
+                if (trainer) {
+                    document.getElementById('trainerInfoCard').style.display = 'block';
+                    document.getElementById('trainerSpeciality').textContent = trainer.speciality || '-';
+                    document.getElementById('trainerLicense').textContent = trainer.license || '-';
+                    document.getElementById('trainerExperience').textContent = trainer.experience || '-';
+
+                    // Load assigned players count
+                    const players = await AdminUtils.apiCall(`/players/trainer/${userId}`);
+                    document.getElementById('trainerPlayers').textContent = Array.isArray(players) ? players.length : 0;
+
+                    // Load upcoming activities count
+                    const activities = await AdminUtils.apiCall(`/trainers/${userId}/activities`);
+                    document.getElementById('trainerActivities').textContent = Array.isArray(activities) ? activities.length : 0;
+                }
+            } catch (error) {
+                console.error('Failed to load trainer info:', error);
+            }
+        }
+
+        async function loadActivityLog(userId) {
+            try {
+                // This would call your activity log endpoint
+                const activities = await AdminUtils.apiCall(`/users/${userId}/activities`);
+                const tbody = document.getElementById('activityLog');
+
+                if (!activities || activities.length === 0) {
+                    tbody.innerHTML = `
+                            <tr>
+                                <td colspan="3" class="text-center text-muted py-3">
+                                    No recent activity
+                                </td>
+                            </tr>
+                        `;
+                    return;
+                }
+
+                tbody.innerHTML = activities.map(activity => `
+                        <tr>
+                            <td>${AdminUtils.formatDateTime(activity.timestamp)}</td>
+                            <td>${activity.type || 'Activity'}</td>
+                            <td>${activity.description || '-'}</td>
+                        </tr>
+                    `).join('');
+            } catch (error) {
+                console.error('Failed to load activity log:', error);
+            }
+        }
+
+        function editUser() {
+            const userId = getUserIdFromUrl();
+            window.location.href = `/admin/users/${userId}/edit`;
+        }
+
+        async function sendResetPassword() {
+            try {
+                const userId = getUserIdFromUrl();
+                await AdminUtils.apiCall(`/admin/users/${userId}/reset-password`, { method: 'POST' });
+                AdminUtils.showSuccess('Password reset email sent successfully');
+            } catch (error) {
+                AdminUtils.showError('Failed to send password reset email');
+            }
+        }
+
+        async function toggleUserStatus() {
+            try {
+                const userId = getUserIdFromUrl();
+                const currentStatus = document.getElementById('userStatus').textContent;
+                const newStatus = currentStatus === 'Active' ? 'Inactive' : 'Active';
+
+                await AdminUtils.apiCall(`/admin/users/${userId}/status`, {
+                    method: 'PUT',
+                    body: JSON.stringify({ status: newStatus.toLowerCase() })
+                });
+
+                document.getElementById('userStatus').textContent = newStatus;
+                document.getElementById('userStatus').className = `badge bg-${newStatus === 'Active' ? 'success' : 'warning'}`;
+
+                const button = document.querySelector('button[onclick="toggleUserStatus()"]');
+                button.innerHTML = newStatus === 'Active' ?
+                    '<i class="fas fa-user-lock me-2"></i>Deactivate User' :
+                    '<i class="fas fa-user-check me-2"></i>Activate User';
+
+                AdminUtils.showSuccess(`User ${newStatus.toLowerCase()} successfully`);
+            } catch (error) {
+                AdminUtils.showError('Failed to update user status');
+            }
+        }
+
+        async function deleteUser() {
+            try {
+                const userId = getUserIdFromUrl();
+                await AdminUtils.apiCall(`/admin/users/${userId}`, { method: 'DELETE' });
+                AdminUtils.showSuccess('User deleted successfully');
+                setTimeout(() => {
+                    window.location.href = '/admin/users';
+                }, 1500);
+            } catch (error) {
+                AdminUtils.showError('Failed to delete user');
+            }
+        }
+    </script>
+</th:block>
+</body>
+</html>
+
+
+
+
+
+

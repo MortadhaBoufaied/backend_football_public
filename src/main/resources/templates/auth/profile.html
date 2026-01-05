@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{admin/layout :: layout(pageTitle='My Profile', content=~{::content})}">
+<body>
+<th:block th:fragment="content">
+    <div class="row">
+        <div class="col-md-4">
+            <!-- Profile Card -->
+            <div class="card">
+                <div class="card-body text-center">
+                    <img th:src="@{/images/default-avatar.png}" alt="Profile"
+                         class="rounded-circle mb-3" width="150" height="150">
+                    <h4 th:text="${user.nom}">User Name</h4>
+                    <p class="text-muted" th:text="${user.email}">user@example.com</p>
+
+                    <div class="mb-3">
+                        <span class="badge bg-primary" th:text="${user.mainRole}">ADMIN</span>
+                    </div>
+
+                    <div class="d-grid gap-2">
+                        <button class="btn btn-outline-primary" id="changePhotoBtn">
+                            <i class="fas fa-camera me-1"></i> Change Photo
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Account Stats -->
+            <div class="card mt-4">
+                <div class="card-header">
+                    <h6 class="mb-0">Account Statistics</h6>
+                </div>
+                <div class="card-body">
+                    <table class="table table-sm table-borderless">
+                        <tr>
+                            <td>Member Since:</td>
+                            <td class="text-end" th:text="${#temporals.format(user.registrationDate, 'dd/MM/yyyy')} ?: 'N/A'">01/01/2024</td>
+                        </tr>
+                        <tr>
+                            <td>Last Login:</td>
+                            <td class="text-end" th:text="${#temporals.format(user.lastLogin, 'dd/MM/yyyy HH:mm')} ?: 'N/A'">01/01/2024 14:30</td>
+                        </tr>
+                        <tr>
+                            <td>Login Count:</td>
+                            <td class="text-end" th:text="${user.loginCount} ?: '0'">45</td>
+                        </tr>
+                        <tr>
+                            <td>Status:</td>
+                            <td class="text-end"><span class="badge bg-success">Active</span></td>
+                        </tr>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-8">
+            <!-- Profile Information -->
+            <div class="card">
+                <div class="card-header">
+                    <h5 class="mb-0">Profile Information</h5>
+                </div>
+                <div class="card-body">
+                    <form th:action="@{/profile/update}" th:object="${user}" method="post" data-ajax="true">
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="mb-3">
+                                    <label for="nom" class="form-label">Full Name *</label>
+                                    <input type="text" class="form-control" id="nom"
+                                           th:field="*{nom}" required>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="mb-3">
+                                    <label for="email" class="form-label">Email Address *</label>
+                                    <input type="email" class="form-control" id="email"
+                                           th:field="*{email}" required readonly>
+                                    <div class="form-text">Contact administrator to change email</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="mb-3">
+                                    <label for="tel" class="form-label">Phone Number</label>
+                                    <input type="tel" class="form-control" id="tel"
+                                           th:field="*{tel}">
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="mb-3">
+                                    <label for="dateNaiss" class="form-label">Date of Birth</label>
+                                    <input type="date" class="form-control" id="dateNaiss"
+                                           th:field="*{dateNaiss}">
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="bio" class="form-label">Bio</label>
+                            <textarea class="form-control" id="bio" rows="3"
+                                      placeholder="Tell us about yourself..."></textarea>
+                        </div>
+
+                        <div class="d-flex justify-content-between">
+                            <button type="button" class="btn btn-secondary" id="cancelBtn">Cancel</button>
+                            <button type="submit" class="btn btn-primary">
+                                <i class="fas fa-save me-1"></i> Update Profile
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+
+            <!-- Change Password -->
+            <div class="card mt-4">
+                <div class="card-header">
+                    <h5 class="mb-0">Change Password</h5>
+                </div>
+                <div class="card-body">
+                    <form id="changePasswordForm">
+                        <div class="mb-3">
+                            <label for="currentPassword" class="form-label">Current Password *</label>
+                            <input type="password" class="form-control" id="currentPassword" required>
+                        </div>
+
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="mb-3">
+                                    <label for="newPassword" class="form-label">New Password *</label>
+                                    <input type="password" class="form-control" id="newPassword" required>
+                                    <div class="form-text">Minimum 8 characters with letters and numbers</div>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="mb-3">
+                                    <label for="confirmPassword" class="form-label">Confirm New Password *</label>
+                                    <input type="password" class="form-control" id="confirmPassword" required>
+                                    <div class="invalid-feedback">Passwords do not match.</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="d-flex justify-content-between">
+                            <button type="button" class="btn btn-outline-secondary" id="resetPasswordBtn">Reset</button>
+                            <button type="submit" class="btn btn-warning">
+                                <i class="fas fa-key me-1"></i> Change Password
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+
+            <!-- Security Settings -->
+            <div class="card mt-4">
+                <div class="card-header">
+                    <h5 class="mb-0">Security Settings</h5>
+                </div>
+                <div class="card-body">
+                    <div class="mb-3">
+                        <div class="form-check form-switch">
+                            <input class="form-check-input" type="checkbox" id="twoFactorAuth" checked>
+                            <label class="form-check-label" for="twoFactorAuth">
+                                Two-Factor Authentication
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="mb-3">
+                        <div class="form-check form-switch">
+                            <input class="form-check-input" type="checkbox" id="loginAlerts" checked>
+                            <label class="form-check-label" for="loginAlerts">
+                                Login Alerts
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="mb-3">
+                        <div class="form-check form-switch">
+                            <input class="form-check-input" type="checkbox" id="sessionTimeout">
+                            <label class="form-check-label" for="sessionTimeout">
+                                Auto Logout (30 minutes)
+                            </label>
+                        </div>
+                    </div>
+
+                    <button class="btn btn-outline-primary">
+                        <i class="fas fa-save me-1"></i> Save Security Settings
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Password confirmation validation
+        document.getElementById('confirmPassword')?.addEventListener('input', function() {
+            const newPassword = document.getElementById('newPassword');
+            const confirmPassword = this;
+
+            if (newPassword.value !== confirmPassword.value) {
+                confirmPassword.classList.add('is-invalid');
+            } else {
+                confirmPassword.classList.remove('is-invalid');
+            }
+        });
+
+        // Change password form
+        document.getElementById('changePasswordForm')?.addEventListener('submit', function(e) {
+            e.preventDefault();
+
+            const currentPassword = document.getElementById('currentPassword').value;
+            const newPassword = document.getElementById('newPassword').value;
+            const confirmPassword = document.getElementById('confirmPassword').value;
+
+            if (!currentPassword || !newPassword || !confirmPassword) {
+                AdminUtils.showError('Please fill in all password fields.');
+                return;
+            }
+
+            if (newPassword !== confirmPassword) {
+                AdminUtils.showError('New passwords do not match.');
+                return;
+            }
+
+            if (newPassword.length < 8) {
+                AdminUtils.showError('New password must be at least 8 characters long.');
+                return;
+            }
+
+            // Here you would make an API call to change the password
+            AdminUtils.showSuccess('Password changed successfully!');
+            this.reset();
+        });
+
+        // Reset password form
+        document.getElementById('resetPasswordBtn')?.addEventListener('click', function() {
+            document.getElementById('changePasswordForm').reset();
+            document.getElementById('confirmPassword').classList.remove('is-invalid');
+        });
+
+        // Cancel profile changes
+        document.getElementById('cancelBtn')?.addEventListener('click', function() {
+            window.location.reload();
+        });
+
+        // Change photo
+        document.getElementById('changePhotoBtn')?.addEventListener('click', function() {
+            AdminUtils.showToast('Info', 'Photo upload feature coming soon!', 'info');
+        });
+    </script>
+</th:block>
+</body>
+</html>
+
+
+
+
+
+

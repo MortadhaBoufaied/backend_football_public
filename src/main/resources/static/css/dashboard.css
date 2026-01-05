@@ -1,0 +1,178 @@
+/* Dashboard specific styles */
+.dashboard-stats .card {
+    transition: transform 0.2s;
+}
+
+.dashboard-stats .card:hover {
+    transform: translateY(-5px);
+}
+
+.stat-icon {
+    font-size: 2.5rem;
+    opacity: 0.7;
+}
+
+.stat-number {
+    font-size: 2rem;
+    font-weight: bold;
+    margin: 0.5rem 0;
+}
+
+.stat-label {
+    font-size: 0.9rem;
+    color: #6c757d;
+    text-transform: uppercase;
+    font-weight: 600;
+}
+
+/* Chart containers */
+.chart-container {
+    position: relative;
+    height: 300px;
+    width: 100%;
+    margin-bottom: 1rem;
+}
+
+/* Activity timeline */
+.activity-timeline {
+    border-left: 2px solid #007bff;
+    margin-left: 16px;
+}
+
+.activity-item {
+    position: relative;
+    padding-left: 20px;
+    margin-bottom: 20px;
+}
+
+.activity-item::before {
+    content: '';
+    position: absolute;
+    left: -7px;
+    top: 0;
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: #007bff;
+    border: 2px solid white;
+    box-shadow: 0 0 0 2px #007bff;
+}
+
+.activity-time {
+    font-size: 0.85rem;
+    color: #6c757d;
+    font-weight: 500;
+}
+
+.activity-title {
+    font-weight: 600;
+    margin-bottom: 0.25rem;
+}
+
+.activity-desc {
+    font-size: 0.9rem;
+    color: #6c757d;
+}
+
+/* Quick actions */
+.quick-actions .btn {
+    transition: all 0.3s;
+    padding: 1.5rem 0.5rem;
+    border: 2px solid transparent;
+}
+
+.quick-actions .btn:hover {
+    transform: scale(1.05);
+    border-color: #007bff;
+}
+
+.quick-actions .btn i {
+    font-size: 2rem;
+    margin-bottom: 0.5rem;
+    display: block;
+}
+
+/* Recent activity table */
+.recent-table {
+    font-size: 0.9rem;
+}
+
+.recent-table .badge {
+    font-size: 0.7rem;
+}
+
+/* Progress bars */
+.progress {
+    height: 8px;
+    margin-top: 0.5rem;
+}
+
+.progress-sm {
+    height: 6px;
+}
+
+/* Dashboard grid layout */
+.dashboard-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 1.5rem;
+    margin-bottom: 1.5rem;
+}
+
+/* Weather widget (placeholder) */
+.weather-widget {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    border-radius: 0.5rem;
+    padding: 1.5rem;
+}
+
+.weather-temp {
+    font-size: 2.5rem;
+    font-weight: bold;
+    margin: 0;
+}
+
+.weather-desc {
+    opacity: 0.9;
+    margin-bottom: 0;
+}
+
+/* Performance metrics */
+.metric-card {
+    text-align: center;
+    padding: 1rem;
+}
+
+.metric-value {
+    font-size: 2rem;
+    font-weight: bold;
+    color: #007bff;
+    margin: 0.5rem 0;
+}
+
+.metric-label {
+    font-size: 0.9rem;
+    color: #6c757d;
+    text-transform: uppercase;
+    font-weight: 600;
+}
+
+.metric-change {
+    font-size: 0.8rem;
+    font-weight: 600;
+}
+
+.metric-change.positive {
+    color: #28a745;
+}
+
+.metric-change.negative {
+    color: #dc3545;
+}
+
+
+
+
+
+
