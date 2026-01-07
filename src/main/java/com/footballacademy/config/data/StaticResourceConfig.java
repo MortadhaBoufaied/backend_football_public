@@ -1,3 +1,4 @@
+
 package com.footballacademy.config.data;
 
 import org.springframework.context.annotation.Configuration;
@@ -7,12 +8,8 @@ import org.springframework.web.servlet.config.annotation.WebMvcConfigurer;
 import java.nio.file.Path;
 import java.nio.file.Paths;
 
-/**
- * Exposes the uploads folder as public URLs under /uploads/**
- */
 @Configuration
 public class StaticResourceConfig implements WebMvcConfigurer {
-
     private final FileStorageConfig fileStorageConfig;
 
     public StaticResourceConfig(FileStorageConfig fileStorageConfig) {
@@ -25,14 +22,14 @@ public class StaticResourceConfig implements WebMvcConfigurer {
         String location = base.toUri().toString();
         if (!location.endsWith("/")) location = location + "/";
 
+        // Existing uploads
         registry.addResourceHandler("/uploads/**")
                 .addResourceLocations(location)
                 .setCachePeriod(3600);
+
+        // Chatbot files
+        registry.addResourceHandler("/chatbotFiles/**")
+                .addResourceLocations("file:src/main/resources/Files/chatbotFiles/")
+                .setCachePeriod(3600);
     }
 }
-
-
-
-
-
-

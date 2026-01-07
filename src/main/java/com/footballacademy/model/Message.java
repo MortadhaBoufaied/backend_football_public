@@ -83,9 +83,3 @@ public class Message {
     public boolean isRead() { return read; }
     public void setRead(boolean read) { this.read = read; }
 }
-
-
-
-
-
-

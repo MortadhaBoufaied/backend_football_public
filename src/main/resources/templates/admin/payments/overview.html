@@ -1,323 +1,36 @@
+
 <!DOCTYPE html>
-<html lang="en" xmlns:th="http://www.thymeleaf.org"
-      th:replace="~{admin/layout :: layout(pageTitle='Payments Overview', content=~{::content}, pageCss='/css/dashboard.css')}">
-<body>
-<th:block th:fragment="content">
-    <!-- Financial Overview -->
-    <div class="row mb-4">
-        <div class="col-xl-3 col-md-6">
-            <div class="card bg-primary text-white">
+<html lang="en" xmlns:th="http://www.thymeleaf.org" th:replace="~{admin/fragments/layout :: layout(${pageTitle}, ~{::section})}">
+<section>
+    <div class="row g-3">
+        <div class="col-12 col-lg-6">
+            <div class="card shadow-sm border-0">
                 <div class="card-body">
-                    <div class="d-flex justify-content-between">
-                        <div>
-                            <h4 th:text="'$' + ${#numbers.formatDecimal(totalRevenue, 1, 2)}">$0.00</h4>
-                            <p class="mb-0">Total Revenue</p>
-                        </div>
-                        <div class="align-self-center">
-                            <i class="fas fa-money-bill-wave fa-2x"></i>
-                        </div>
-                    </div>
+                    <h2 class="h6">Pending payments</h2>
+                    <ul class="list-group list-group-flush">
+                        <li class="list-group-item d-flex justify-content-between" th:each="p : ${pending}">
+                            <span>Payment #<span th:text="${p.id}">1</span></span>
+                            <span class="fw-semibold" th:text="${p.amount}">0</span>
+                        </li>
+                        <li class="list-group-item text-muted" th:if="${pending == null or #lists.isEmpty(pending)}">None.</li>
+                    </ul>
                 </div>
             </div>
         </div>
-        <div class="col-xl-3 col-md-6">
-            <div class="card bg-success text-white">
+        <div class="col-12 col-lg-6">
+            <div class="card shadow-sm border-0">
                 <div class="card-body">
-                    <div class="d-flex justify-content-between">
-                        <div>
-                            <h4 th:text="'$' + ${#numbers.formatDecimal(monthlyRevenue, 1, 2)}">$0.00</h4>
-                            <p class="mb-0">This Month</p>
-                        </div>
-                        <div class="align-self-center">
-                            <i class="fas fa-calendar-check fa-2x"></i>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-        <div class="col-xl-3 col-md-6">
-            <div class="card bg-warning text-white">
-                <div class="card-body">
-                    <div class="d-flex justify-content-between">
-                        <div>
-                            <h4 th:text="'$' + ${#numbers.formatDecimal(pendingAmount, 1, 2)}">$0.00</h4>
-                            <p class="mb-0">Pending Payments</p>
-                        </div>
-                        <div class="align-self-center">
-                            <i class="fas fa-clock fa-2x"></i>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-        <div class="col-xl-3 col-md-6">
-            <div class="card bg-danger text-white">
-                <div class="card-body">
-                    <div class="d-flex justify-content-between">
-                        <div>
-                            <h4 th:text="'$' + ${#numbers.formatDecimal(overdueAmount, 1, 2)}">$0.00</h4>
-                            <p class="mb-0">Overdue</p>
-                        </div>
-                        <div class="align-self-center">
-                            <i class="fas fa-exclamation-triangle fa-2x"></i>
-                        </div>
-                    </div>
+                    <h2 class="h6">Overdue payments</h2>
+                    <ul class="list-group list-group-flush">
+                        <li class="list-group-item d-flex justify-content-between" th:each="p : ${overdue}">
+                            <span>Payment #<span th:text="${p.id}">1</span></span>
+                            <span class="fw-semibold" th:text="${p.amount}">0</span>
+                        </li>
+                        <li class="list-group-item text-muted" th:if="${overdue == null or #lists.isEmpty(overdue)}">None.</li>
+                    </ul>
                 </div>
             </div>
         </div>
     </div>
-
-    <div class="row">
-        <!-- Revenue Chart -->
-        <div class="col-md-8">
-            <div class="card">
-                <div class="card-header d-flex justify-content-between align-items-center">
-                    <h5 class="mb-0">Revenue Overview</h5>
-                    <div class="btn-group btn-group-sm">
-                        <button class="btn btn-outline-secondary active" data-period="month">Month</button>
-                        <button class="btn btn-outline-secondary" data-period="quarter">Quarter</button>
-                        <button class="btn btn-outline-secondary" data-period="year">Year</button>
-                    </div>
-                </div>
-                <div class="card-body">
-                    <div class="chart-container">
-                        <canvas id="revenueChart"></canvas>
-                    </div>
-                </div>
-            </div>
-        </div>
-
-        <!-- Payment Statistics -->
-        <div class="col-md-4">
-            <div class="card">
-                <div class="card-header">
-                    <h5 class="mb-0">Payment Statistics</h5>
-                </div>
-                <div class="card-body">
-                    <div class="mb-4">
-                        <h6>Payment Status</h6>
-                        <div class="d-flex justify-content-between mb-1">
-                            <span>Paid</span>
-                            <span th:text="${paidPercentage} + '%'">75%</span>
-                        </div>
-                        <div class="progress mb-3">
-                            <div class="progress-bar bg-success" th:style="'width: ' + ${paidPercentage} + '%'"
-                                 role="progressbar" th:aria-valuenow="${paidPercentage}" aria-valuemin="0" aria-valuemax="100"></div>
-                        </div>
-
-                        <div class="d-flex justify-content-between mb-1">
-                            <span>Pending</span>
-                            <span th:text="${pendingPercentage} + '%'">20%</span>
-                        </div>
-                        <div class="progress mb-3">
-                            <div class="progress-bar bg-warning" th:style="'width: ' + ${pendingPercentage} + '%'"
-                                 role="progressbar" th:aria-valuenow="${pendingPercentage}" aria-valuemin="0" aria-valuemax="100"></div>
-                        </div>
-
-                        <div class="d-flex justify-content-between mb-1">
-                            <span>Overdue</span>
-                            <span th:text="${overduePercentage} + '%'">5%</span>
-                        </div>
-                        <div class="progress">
-                            <div class="progress-bar bg-danger" th:style="'width: ' + ${overduePercentage} + '%'"
-                                 role="progressbar" th:aria-valuenow="${overduePercentage}" aria-valuemin="0" aria-valuemax="100"></div>
-                        </div>
-                    </div>
-
-                    <div class="mt-4">
-                        <h6>Quick Stats</h6>
-                        <table class="table table-sm table-borderless">
-                            <tr>
-                                <td>Total Payments:</td>
-                                <td class="text-end" th:text="${totalPayments}">0</td>
-                            </tr>
-                            <tr>
-                                <td>Paid Payments:</td>
-                                <td class="text-end" th:text="${paidPayments}">0</td>
-                            </tr>
-                            <tr>
-                                <td>Pending Payments:</td>
-                                <td class="text-end" th:text="${pendingPayments}">0</td>
-                            </tr>
-                            <tr>
-                                <td>Overdue Payments:</td>
-                                <td class="text-end" th:text="${overduePayments}">0</td>
-                            </tr>
-                        </table>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
-
-    <!-- Recent Payments and Overdue Payments -->
-    <div class="row mt-4">
-        <div class="col-md-6">
-            <div class="card">
-                <div class="card-header d-flex justify-content-between align-items-center">
-                    <h5 class="mb-0">Recent Payments</h5>
-                    <a th:href="@{/admin/payments}" class="btn btn-sm btn-outline-primary">View All</a>
-                </div>
-                <div class="card-body">
-                    <div class="list-group list-group-flush">
-                        <div th:each="payment : ${recentPayments}" class="list-group-item">
-                            <div class="d-flex justify-content-between align-items-center">
-                                <div>
-                                    <strong th:text="'$' + ${#numbers.formatDecimal(payment.montant, 1, 2)}">$150.00</strong>
-                                    <br>
-                                    <small class="text-muted" th:text="${payment.player?.user.nom} ?: 'Player ' + ${payment.playerId}">Player Name</small>
-                                </div>
-                                <div class="text-end">
-                                    <span class="badge bg-success">Paid</span>
-                                    <br>
-                                    <small class="text-muted" th:text="${#temporals.format(payment.mois, 'MMM yyyy')}">Jan 2024</small>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-
-        <div class="col-md-6">
-            <div class="card">
-                <div class="card-header d-flex justify-content-between align-items-center">
-                    <h5 class="mb-0">Overdue Payments</h5>
-                    <span class="badge bg-danger" th:text="${overduePayments}">0</span>
-                </div>
-                <div class="card-body">
-                    <div class="list-group list-group-flush">
-                        <div th:each="payment : ${overduePaymentsList}" class="list-group-item">
-                            <div class="d-flex justify-content-between align-items-center">
-                                <div>
-                                    <strong th:text="'$' + ${#numbers.formatDecimal(payment.montant, 1, 2)}">$150.00</strong>
-                                    <br>
-                                    <small class="text-muted">
-                                        <span th:text="${payment.player?.user.nom} ?: 'Player ' + ${payment.playerId}">Player Name</span> •
-                                        <span th:text="${payment.parent?.user.nom} ?: 'Parent ' + ${payment.parentId}">Parent Name</span>
-                                    </small>
-                                </div>
-                                <div class="text-end">
-                                    <span class="badge bg-danger">Overdue</span>
-                                    <br>
-                                    <small class="text-muted" th:text="${#temporals.format(payment.mois, 'MMM yyyy')}">Jan 2024</small>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div th:if="${#lists.isEmpty(overduePaymentsList)}" class="text-center py-4 text-muted">
-                        <i class="fas fa-check-circle fa-2x mb-2"></i>
-                        <p>No overdue payments! Great job!</p>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
-
-    <!-- Payment Actions -->
-    <div class="row mt-4">
-        <div class="col-md-12">
-            <div class="card">
-                <div class="card-header">
-                    <h5 class="mb-0">Quick Actions</h5>
-                </div>
-                <div class="card-body">
-                    <div class="row">
-                        <div class="col-md-3 mb-3">
-                            <button class="btn btn-outline-primary w-100" id="sendRemindersBtn">
-                                <i class="fas fa-bell me-2"></i>Send Reminders
-                            </button>
-                        </div>
-                        <div class="col-md-3 mb-3">
-                            <button class="btn btn-outline-success w-100" id="generateInvoicesBtn">
-                                <i class="fas fa-file-invoice me-2"></i>Generate Invoices
-                            </button>
-                        </div>
-                        <div class="col-md-3 mb-3">
-                            <button class="btn btn-outline-info w-100" id="exportReportBtn">
-                                <i class="fas fa-download me-2"></i>Export Report
-                            </button>
-                        </div>
-                        <div class="col-md-3 mb-3">
-                            <a th:href="@{/admin/payments}" class="btn btn-outline-secondary w-100">
-                                <i class="fas fa-list me-2"></i>Manage Payments
-                            </a>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
-
-    <script>
-        // Initialize revenue chart
-        document.addEventListener('DOMContentLoaded', function() {
-            const ctx = document.getElementById('revenueChart').getContext('2d');
-            new Chart(ctx, {
-                type: 'bar',
-                data: {
-                    labels: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'],
-                    datasets: [{
-                        label: 'Monthly Revenue',
-                        data: [1200, 1900, 1500, 2100, 1800, 2400, 2200, 2600, 2300, 2800, 2500, 3000],
-                        backgroundColor: 'rgba(54, 162, 235, 0.8)',
-                        borderColor: 'rgba(54, 162, 235, 1)',
-                        borderWidth: 1
-                    }]
-                },
-                options: {
-                    responsive: true,
-                    maintainAspectRatio: false,
-                    scales: {
-                        y: {
-                            beginAtZero: true,
-                            ticks: {
-                                callback: function(value) {
-                                    return '$' + value;
-                                }
-                            }
-                        }
-                    }
-                }
-            });
-        });
-
-        // Period switching
-        document.querySelectorAll('[data-period]').forEach(btn => {
-            btn.addEventListener('click', function() {
-                const period = this.getAttribute('data-period');
-
-                // Update active button
-                document.querySelectorAll('[data-period]').forEach(b => b.classList.remove('active'));
-                this.classList.add('active');
-
-                // Here you would typically reload chart data for the selected period
-                AdminUtils.showToast('Info', `Loading ${period} data...`, 'info');
-            });
-        });
-
-        // Quick actions
-        document.getElementById('sendRemindersBtn')?.addEventListener('click', function() {
-            AdminUtils.confirmAction('Send payment reminders to all parents with pending payments?', function() {
-                AdminUtils.showToast('Success', 'Payment reminders sent successfully!', 'success');
-            });
-        });
-
-        document.getElementById('generateInvoicesBtn')?.addEventListener('click', function() {
-            AdminUtils.showToast('Info', 'Generating invoices... This may take a moment.', 'info');
-        });
-
-        document.getElementById('exportReportBtn')?.addEventListener('click', function() {
-            AdminUtils.showToast('Success', 'Payment report exported successfully!', 'success');
-        });
-    </script>
-</th:block>
-</body>
+</section>
 </html>
-
-
-
-
-
-

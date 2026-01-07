@@ -12,9 +12,3 @@ public interface PlayerRankingRepository extends JpaRepository<PlayerRanking, Lo
     List<PlayerRanking> findAllByOrderByScoreDesc();
     List<PlayerRanking> findByTierOrderByScoreDesc(Tier tier);
 }
-
-
-
-
-
-

@@ -13,9 +13,3 @@ public interface ParentRepository extends JpaRepository<Parent, Long> {
     @Query("select p from Parent p join fetch p.user")
     List<Parent> findAllWithUser();
 }
-
-
-
-
-
-

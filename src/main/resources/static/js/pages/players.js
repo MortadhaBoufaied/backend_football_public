@@ -94,8 +94,3 @@
   await loadPlayers();
   render();
 })();
-
-
-
-
-

@@ -25,9 +25,3 @@ public interface DivisionRepository extends JpaRepository<Division, Long> {
     @EntityGraph(attributePaths = {"players"})
     Optional<Division> findWithPlayersById(Long id);
 }
-
-
-
-
-
-

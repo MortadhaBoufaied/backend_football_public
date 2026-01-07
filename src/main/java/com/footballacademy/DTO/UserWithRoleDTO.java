@@ -27,9 +27,3 @@ public class UserWithRoleDTO {
         return roleDetails;
     }
 }
-
-
-
-
-
-

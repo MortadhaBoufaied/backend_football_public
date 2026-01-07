@@ -17,9 +17,3 @@ public record PlayerRankingDTO(
         Tier tier,
         String imageUrl
 ) {}
-
-
-
-
-
-

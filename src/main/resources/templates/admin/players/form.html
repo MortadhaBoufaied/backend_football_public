@@ -1,165 +1,90 @@
+
 <!DOCTYPE html>
-<html lang="en" xmlns:th="http://www.thymeleaf.org"
-      th:replace="~{admin/layout :: layout(pageTitle=${player?.id ? 'Edit Player' : 'Add Player'}, content=~{::content})}">
-<body>
-<th:block th:fragment="content">
-    <div class="card">
-        <div class="card-header">
-            <h5 class="mb-0" th:text="${player?.id ? 'Edit Player' : 'Add New Player'}">Add New Player</h5>
-        </div>
-        <div class="card-body">
-            <form th:attr="action=${player?.id} ? '/api/admin/players/' + ${player.id} : '/api/admin/players', data-method=${player?.id} ? 'PUT' : 'POST', data-load-url=${player?.id} ? '/api/players/' + ${player.id} : null"
-                  th:object="${player}" method="post" data-ajax="true" data-redirect="/admin/view/players">
+<html lang="en" xmlns:th="http://www.thymeleaf.org" th:replace="~{admin/fragments/layout :: layout(${pageTitle}, ~{::section})}">
+<section>
+    <div class="row justify-content-center">
+        <div class="col-12 col-lg-10">
+            <div class="card shadow-sm border-0">
+                <div class="card-body p-4">
+                    <form method="post" th:object="${player}" th:action="${player.id != null} ? @{/admin/players/{id}(id=${player.id})} : @{/admin/players}">
+                        <div class="row g-3">
+                            <div class="col-12 col-md-6">
+                                <label class="form-label">Name</label>
+                                <input class="form-control" th:field="*{user.nom}" required />
+                            </div>
+                            <div class="col-12 col-md-6">
+                                <label class="form-label">Email</label>
+                                <input class="form-control" type="email" th:field="*{user.email}" required />
+                            </div>
+                            <div class="col-12 col-md-4">
+                                <label class="form-label">Age</label>
+                                <input class="form-control" type="number" min="5" max="60" th:field="*{age}" />
+                            </div>
+                            <div class="col-12 col-md-4">
+                                <label class="form-label">Position</label>
+                                <input class="form-control" th:field="*{position}" placeholder="GK / DF / MF / FW" />
+                            </div>
+                            <div class="col-12 col-md-4">
+                                <label class="form-label">Nationality</label>
+                                <input class="form-control" th:field="*{nationality}" />
+                            </div>
+                            <div class="col-12 col-md-6">
+                                <label class="form-label">Phone</label>
+                                <input class="form-control" th:field="*{phone}" />
+                            </div>
+                            <div class="col-12 col-md-6">
+                                <label class="form-label">Avatar URL</label>
+                                <input class="form-control" th:field="*{imageUrl}" placeholder="/uploads/..." />
+                            </div>
 
-                <!-- Basic Information -->
-                <h6 class="border-bottom pb-2 mb-3">Basic Information</h6>
-                <div class="row">
-                    <div class="col-md-6">
-                        <div class="mb-3">
-                            <label for="user.nom" class="form-label">Full Name *</label>
-                            <input type="text" class="form-control" id="user.nom"
-                                   th:field="*{user.nom}" required>
-                        </div>
-                    </div>
-                    <div class="col-md-6">
-                        <div class="mb-3">
-                            <label for="user.email" class="form-label">Email *</label>
-                            <input type="email" class="form-control" id="user.email"
-                                   th:field="*{user.email}" required>
-                        </div>
-                    </div>
-                </div>
+                            <div class="col-12 col-md-4">
+                                <label class="form-label">Height (m)</label>
+                                <input class="form-control" type="number" step="0.01" th:field="*{height}" />
+                            </div>
+                            <div class="col-12 col-md-4">
+                                <label class="form-label">Weight (kg)</label>
+                                <input class="form-control" type="number" step="0.1" th:field="*{weight}" />
+                            </div>
+                            <div class="col-12 col-md-4">
+                                <label class="form-label">Paid</label>
+                                <select class="form-select" th:field="*{paid}">
+                                    <option th:value="true">Paid</option>
+                                    <option th:value="false">Unpaid</option>
+                                </select>
+                            </div>
 
-                <div class="row">
-                    <div class="col-md-4">
-                        <div class="mb-3">
-                            <label for="age" class="form-label">Age *</label>
-                            <input type="number" class="form-control" id="age"
-                                   th:field="*{age}" min="6" max="18" required>
-                        </div>
-                    </div>
-                    <div class="col-md-4">
-                        <div class="mb-3">
-                            <label for="position" class="form-label">Position</label>
-                            <select class="form-select" id="position" th:field="*{position}">
-                                <option value="">Select Position</option>
-                                <option value="Goalkeeper">Goalkeeper</option>
-                                <option value="Defender">Defender</option>
-                                <option value="Midfielder">Midfielder</option>
-                                <option value="Forward">Forward</option>
-                            </select>
-                        </div>
-                    </div>
-                    <div class="col-md-4">
-                        <div class="mb-3">
-                            <label for="nationality" class="form-label">Nationality</label>
-                            <input type="text" class="form-control" id="nationality"
-                                   th:field="*{nationality}">
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Physical Attributes -->
-                <h6 class="border-bottom pb-2 mb-3 mt-4">Physical Attributes</h6>
-                <div class="row">
-                    <div class="col-md-4">
-                        <div class="mb-3">
-                            <label for="height" class="form-label">Height (cm)</label>
-                            <input type="number" class="form-control" id="height"
-                                   th:field="*{height}" step="0.1" min="0">
-                        </div>
-                    </div>
-                    <div class="col-md-4">
-                        <div class="mb-3">
-                            <label for="weight" class="form-label">Weight (kg)</label>
-                            <input type="number" class="form-control" id="weight"
-                                   th:field="*{weight}" step="0.1" min="0">
-                        </div>
-                    </div>
-                    <div class="col-md-4">
-                        <div class="mb-3">
-                            <label for="phone" class="form-label">Phone</label>
-                            <input type="tel" class="form-control" id="phone"
-                                   th:field="*{phone}">
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Team Information -->
-                <h6 class="border-bottom pb-2 mb-3 mt-4">Team Information</h6>
-                <div class="row">
-                    <div class="col-md-4">
-                        <div class="mb-3">
-                            <label for="division" class="form-label">Division</label>
-                            <select class="form-select" id="division" th:field="*{division.id}">
-                                <option value="">Select Division</option>
-                                <option th:each="division : ${divisions}"
-                                        th:value="${division.id}"
-                                        th:text="${division.nom}">Division</option>
-                            </select>
-                        </div>
-                    </div>
-                    <div class="col-md-4">
-                        <div class="mb-3">
-                            <label for="trainer" class="form-label">Trainer</label>
-                            <select class="form-select" id="trainer" th:field="*{trainer.id}">
-                                <option value="">Select Trainer</option>
-                                <option th:each="trainer : ${trainers}"
-                                        th:value="${trainer.id}"
-                                        th:text="${trainer.user.nom}">Trainer</option>
-                            </select>
-                        </div>
-                    </div>
-                    <div class="col-md-4">
-                        <div class="mb-3">
-                            <label for="parent" class="form-label">Parent</label>
-                            <select class="form-select" id="parent" th:field="*{parent.id}">
-                                <option value="">Select Parent</option>
-                                <option th:each="parent : ${parents}"
-                                        th:value="${parent.id}"
-                                        th:text="${parent.user.nom}">Parent</option>
-                            </select>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Payment Status -->
-                <div class="row">
-                    <div class="col-md-6">
-                        <div class="mb-3">
-                            <div class="form-check form-switch">
-                                <input class="form-check-input" type="checkbox"
-                                       id="paid" th:field="*{paid}">
-                                <label class="form-check-label" for="paid">Payment Completed</label>
+                            <div class="col-12 col-md-4">
+                                <label class="form-label">Division</label>
+                                <select class="form-select" name="divisionId">
+                                    <option value="">—</option>
+                                    <option th:each="d : ${divisions}" th:value="${d.id}" th:text="${d.nom}"></option>
+                                </select>
+                            </div>
+                            <div class="col-12 col-md-4">
+                                <label class="form-label">Trainer (optional)</label>
+                                <select class="form-select" name="trainerId">
+                                    <option value="">—</option>
+                                    <option th:each="t : ${trainers}" th:value="${t.id}" th:text="${t.name}"></option>
+                                </select>
+                            </div>
+                            <div class="col-12 col-md-4">
+                                <label class="form-label">Parent (optional)</label>
+                                <select class="form-select" name="parentId">
+                                    <option value="">—</option>
+                                    <option th:each="p : ${parents}" th:value="${p.id}" th:text="${p.name}"></option>
+                                </select>
                             </div>
                         </div>
-                    </div>
-                    <div class="col-md-6">
-                        <div class="mb-3">
-                            <label for="imageUrl" class="form-label">Profile Image URL</label>
-                            <input type="url" class="form-control" id="imageUrl"
-                                   th:field="*{imageUrl}" placeholder="https://example.com/image.jpg">
-                        </div>
-                    </div>
-                </div>
 
-                <div class="d-flex justify-content-between mt-4">
-                    <a th:href="@{/admin/players}" class="btn btn-secondary">Cancel</a>
-                    <button type="submit" class="btn btn-primary">
-                        <i class="fas fa-save me-1"></i>
-                        <span th:text="${player?.id ? 'Update Player' : 'Create Player'}">Create Player</span>
-                    </button>
+                        <div class="d-flex gap-2 mt-4">
+                            <button class="btn btn-primary" type="submit">Save</button>
+                            <a class="btn btn-outline-secondary" th:href="@{/admin/view/players}">Cancel</a>
+                        </div>
+                        <div class="small text-muted mt-2">Powered by <code>AuthService</code> + <code>PlayerService</code>.</div>
+                    </form>
                 </div>
-            </form>
+            </div>
         </div>
     </div>
-<script th:src="@{/js/pages/form_edit_loader.js}"></script>
-</th:block>
-</body>
+</section>
 </html>
-
-
-
-
-
-

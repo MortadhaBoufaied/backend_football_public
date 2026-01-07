@@ -12,9 +12,3 @@ public record ChatMessageDTO(
         boolean read,
         String clientTempId
 ) {}
-
-
-
-
-
-

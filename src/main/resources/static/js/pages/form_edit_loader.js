@@ -11,7 +11,3 @@
     FormHandler.setFormData(form, flat);
   }catch(e){ console.warn(e); }
 })();
-
-
-
-

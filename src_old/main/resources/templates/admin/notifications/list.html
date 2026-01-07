@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="admin/layout :: head(${pageTitle})"></head>
+<body>
+<div th:replace="admin/layout :: layout(~{::section})">
+  <section>
+    <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+      <div>
+        <div class="h5 mb-0">Notifications</div>
+        <div class="text-muted small">Manage notifications (mark read / delete).</div>
+      </div>
+      <div class="d-flex gap-2">
+        <input id="notificationSearch" class="form-control" placeholder="Search…" style="min-width: 220px"/>
+        
+      </div>
+    </div>
+
+    <div class="card fa-card">
+      <div class="table-responsive">
+        <table id="notificationsTable" class="table table-hover align-middle mb-0">
+          <thead>
+          <tr>
+            <th>Title</th>
+            <th>User</th>
+            <th>Created</th>
+            <th>Read</th>
+            <th class="text-end">Actions</th>
+          </tr>
+          </thead>
+          <tbody>
+          <tr><td colspan="5" class="text-center text-muted py-4">Loading…</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <script th:src="@{/js/pages/notifications.js}"></script>
+  </section>
+</div>
+</body>
+</html>
+
+
+
+

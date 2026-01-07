@@ -38,9 +38,3 @@ public class Training extends Activity {
         this.objectives = objectives;
     }
 }
-
-
-
-
-
-

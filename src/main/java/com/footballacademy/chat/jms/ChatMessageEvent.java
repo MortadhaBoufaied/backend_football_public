@@ -9,9 +9,3 @@ public record ChatMessageEvent(
         String content,
         String clientTempId
 ) implements Serializable {}
-
-
-
-
-
-

@@ -1,44 +1,44 @@
+
 <!DOCTYPE html>
-<html xmlns:th="http://www.thymeleaf.org">
-<head th:replace="admin/layout :: head(${pageTitle})"></head>
-<body>
-<div th:replace="admin/layout :: layout(~{::section})">
-  <section>
-    <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
-      <div>
-        <div class="h5 mb-0">Trainers</div>
-        <div class="text-muted small">Manage trainers.</div>
-      </div>
-      <div class="d-flex gap-2">
-        <input id="trainerSearch" class="form-control" placeholder="Search…" style="min-width: 220px"/>
-        <a class="btn btn-primary" th:href="@{/admin/view/trainers/new}"><i class="fa-solid fa-plus me-2"></i>Add</a>
-      </div>
-    </div>
+<html lang="en" xmlns:th="http://www.thymeleaf.org" th:replace="~{admin/fragments/layout :: layout(${pageTitle}, ~{::section})}">
+<section>
+    <div class="card shadow-sm border-0">
+        <div class="card-body">
+            <div class="d-flex justify-content-between align-items-center mb-3">
+                <h2 class="h6 mb-0">Trainers</h2>
+                <a class="btn btn-sm btn-primary" th:href="@{/admin/view/trainers/new}">Add trainer</a>
+            </div>
 
-    <div class="card fa-card">
-      <div class="table-responsive">
-        <table id="trainersTable" class="table table-hover align-middle mb-0">
-          <thead>
-          <tr>
-            <th>Name</th>
-            <th>Email</th>
-            <th>Division</th>
-            <th class="text-end">Actions</th>
-          </tr>
-          </thead>
-          <tbody>
-          <tr><td colspan="4" class="text-center text-muted py-4">Loading…</td></tr>
-          </tbody>
-        </table>
-      </div>
+            <div class="table-responsive">
+                <table class="table table-hover align-middle" data-fa-search="#globalSearch">
+                    <thead class="table-light">
+                    <tr>
+                        <th>ID</th>
+                        <th>Name</th>
+                        <th>Email</th>
+                        <th>Speciality</th>
+                        <th>Division</th>
+                        <th class="text-end">Actions</th>
+                    </tr>
+                    </thead>
+                    <tbody>
+                    <tr th:each="t : ${trainers}">
+                        <td class="text-muted" th:text="${t.id}">1</td>
+                        <td th:text="${t.name}">Name</td>
+                        <td th:text="${t.email}">email</td>
+                        <td th:text="${t.speciality}">—</td>
+                        <td th:text="${t.divisionName}">—</td>
+                        <td class="text-end">
+                            <a class="btn btn-sm btn-outline-secondary" th:href="@{/admin/view/trainers/{id}/edit(id=${t.id})}">Edit</a>
+                        </td>
+                    </tr>
+                    <tr th:if="${trainers == null or #lists.isEmpty(trainers)}">
+                        <td colspan="6" class="text-center text-muted py-4">No trainers found.</td>
+                    </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
     </div>
-
-    <script th:src="@{/js/pages/trainers.js}"></script>
-  </section>
-</div>
-</body>
+</section>
 </html>
-
-
-
-

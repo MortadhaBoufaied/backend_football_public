@@ -1,27 +1,55 @@
+
 <!DOCTYPE html>
-<html xmlns:th="http://www.thymeleaf.org">
-<head th:replace="admin/layout :: head(${pageTitle})"></head>
-<body>
-<div th:replace="admin/layout :: layout(~{::section})">
-  <section>
-    <div class="h5 mb-0">Academy Information</div>
-    <div class="text-muted small mb-3">Edit academy information.</div>
-    <div class="card fa-card">
-      <div class="card-body">
-        <div class="fa-empty-state">
-          <i class="fa-solid fa-screwdriver-wrench"></i>
-          <div class="fw-semibold">UI Ready</div>
-          <div class="text-muted">Connect this page to your REST endpoints.</div>
+<html lang="en" xmlns:th="http://www.thymeleaf.org" th:replace="~{admin/fragments/layout :: layout(${pageTitle}, ~{::section})}">
+<section>
+    <div class="row g-3">
+        <div class="col-12 col-lg-6">
+            <div class="card shadow-sm border-0">
+                <div class="card-body">
+                    <h2 class="h6">Academy profile</h2>
+                    <form method="post" th:action="@{/admin/academy-info}" th:object="${academy}" class="row g-3">
+                        <div class="col-12">
+                            <label class="form-label">Name</label>
+                            <input class="form-control" th:field="*{name}" />
+                        </div>
+                        <div class="col-12">
+                            <label class="form-label">Address</label>
+                            <input class="form-control" th:field="*{address}" />
+                        </div>
+                        <div class="col-12 col-md-6">
+                            <label class="form-label">Phone</label>
+                            <input class="form-control" th:field="*{phone}" />
+                        </div>
+                        <div class="col-12 col-md-6">
+                            <label class="form-label">Email</label>
+                            <input class="form-control" type="email" th:field="*{email}" />
+                        </div>
+                        <div class="col-12">
+                            <button class="btn btn-primary" type="submit">Save</button>
+                        </div>
+                    </form>
+                    <div class="small text-muted mt-2">Uses <code>AcademyInfoService</code>.</div>
+                </div>
+            </div>
         </div>
-      </div>
+        <div class="col-12 col-lg-6">
+            <div class="card shadow-sm border-0">
+                <div class="card-body">
+                    <h2 class="h6">Featured divisions</h2>
+                    <p class="text-muted small">Attach divisions to your academy homepage payload.</p>
+
+                    <div class="d-flex flex-wrap gap-2 mb-3">
+                        <form method="post" th:each="d : ${allDivisions}" th:action="@{/admin/academy-info/divisions/{id}/attach(id=${d.id})}">
+                            <button class="btn btn-sm btn-outline-primary" type="submit" th:text="${d.nom}">Division</button>
+                        </form>
+                    </div>
+
+                    <div class="alert alert-light border small">
+                        Attached IDs: <span th:text="${academy != null ? academy.divisionsList : '[]'}">[]</span>
+                    </div>
+                </div>
+            </div>
+        </div>
     </div>
-  </section>
-</div>
-</body>
+</section>
 </html>
-
-
-
-
-
-

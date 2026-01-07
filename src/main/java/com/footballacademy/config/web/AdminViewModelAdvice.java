@@ -37,5 +37,3 @@ public class AdminViewModelAdvice {
         model.addAttribute("activeMenu", active);
     }
 }
-
-

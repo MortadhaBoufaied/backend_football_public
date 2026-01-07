@@ -34,9 +34,3 @@ public class DivisionDetailDTO {
     public List<PlayerDTO> getPlayers() { return players; }
     public void setPlayers(List<PlayerDTO> players) { this.players = players; }
 }
-
-
-
-
-
-

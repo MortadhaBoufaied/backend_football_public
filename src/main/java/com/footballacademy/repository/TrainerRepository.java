@@ -22,4 +22,3 @@ public interface TrainerRepository extends JpaRepository<Trainer, Long> {
     @Query("select t from Trainer t join fetch t.user where t.division.id = :divisionId")
     List<Trainer> findByDivisionIdWithUser(@Param("divisionId") Long divisionId);
 }
-

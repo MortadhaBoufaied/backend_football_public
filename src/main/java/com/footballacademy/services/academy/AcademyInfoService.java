@@ -160,9 +160,3 @@ public class AcademyInfoService {
         });
     }
 }
-
-
-
-
-
-

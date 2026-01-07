@@ -26,9 +26,3 @@
 
   window.FA = { apiBase, apiFetch };
 })();
-
-
-
-
-
-

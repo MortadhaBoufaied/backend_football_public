@@ -190,9 +190,3 @@ public ResponseEntity<?> refreshCookie(HttpServletRequest request, HttpServletRe
         return ResponseEntity.ok(Map.of("valid", valid));
     }
 }
-
-
-
-
-
-

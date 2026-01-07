@@ -1,3 +1,4 @@
+
 package com.footballacademy.config.jwt;
 
 import com.footballacademy.services.auth.JwtService;
@@ -22,20 +23,13 @@ public class SecurityConfig {
     private final UserDetailsService userDetailsService;
 
     public static final List<String> PUBLIC_PATHS = List.of(
-            "/api/auth/login",
-            "/api/auth/signup",
-            "/api/auth/refresh",
-            "/api/auth/refresh-cookie",
-            "/api/auth/validate",
-            // MVC login page(s)
-            "/admin/view/auth/login",
-            "/admin/view/auth/login.*",
-            // static assets
-            "/css/.*", "/js/.*", "/images/.*", "/webjars/.*",
-            "/uploads/defaults/*",
-             "/ws",
-             "/ws/.*",
-             "/error"
+            "/api/auth/**",
+            "/admin/view/auth/**",
+            "/css/**", "/js/**", "/images/**", "/webjars/**",
+            "/uploads/**",
+            "/chatbotFiles/**",
+            "/ws/**",
+            "/error", "/favicon.ico"
     );
 
     public SecurityConfig(JwtService jwtService, UserDetailsService userDetailsService) {
@@ -49,40 +43,30 @@ public class SecurityConfig {
     }
 
     @Bean
+    public MvcAwareAuthEntryPoint mvcAwareAuthEntryPoint() {
+        return new MvcAwareAuthEntryPoint();
+    }
+
+    @Bean
     @Order(1)
     public SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception {
         http
                 .csrf(csrf -> csrf.disable())
                 .sessionManagement(session -> session.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
+                .exceptionHandling(e -> e.authenticationEntryPoint(mvcAwareAuthEntryPoint()))
                 .authorizeHttpRequests(auth -> auth
-                        // public paths
                         .requestMatchers(PUBLIC_PATHS.toArray(String[]::new)).permitAll()
-                        .requestMatchers("/uploads/**").permitAll() // make uploads public
-                        // API protected
                         .requestMatchers("/api/admin/**").hasRole("ADMIN")
-                .requestMatchers("/api/**").authenticated()
-                        // MVC views protected except login
+                        .requestMatchers("/api/**").authenticated()
                         .requestMatchers("/admin/view/**").authenticated()
                         .anyRequest().authenticated()
                 )
                 .addFilterBefore(jwtAuthenticationFilter(), UsernamePasswordAuthenticationFilter.class);
-
         return http.build();
     }
 
-    @Bean
-    public PasswordEncoder passwordEncoder() {
-        return new BCryptPasswordEncoder();
-    }
-
-    @Bean
-    public AuthenticationManager authenticationManager(AuthenticationConfiguration config) throws Exception {
+    @Bean public PasswordEncoder passwordEncoder() { return new BCryptPasswordEncoder(); }
+    @Bean public AuthenticationManager authenticationManager(AuthenticationConfiguration config) throws Exception {
         return config.getAuthenticationManager();
     }
 }
-
-
-
-
-
-

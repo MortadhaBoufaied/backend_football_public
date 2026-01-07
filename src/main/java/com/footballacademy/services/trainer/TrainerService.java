@@ -110,4 +110,3 @@ public class TrainerService {
         return activityRepository.save(activityDetails);
     }
 }
-

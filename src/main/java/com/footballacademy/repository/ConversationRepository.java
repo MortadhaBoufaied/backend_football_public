@@ -23,9 +23,3 @@ public interface ConversationRepository extends JpaRepository<Conversation, Long
     @Query("select c from Conversation c where :a member of c.participantIds and :b member of c.participantIds and size(c.participantIds)=2")
     Optional<Conversation> findDirectBetween(@Param("a") Long a, @Param("b") Long b);
 }
-
-
-
-
-
-

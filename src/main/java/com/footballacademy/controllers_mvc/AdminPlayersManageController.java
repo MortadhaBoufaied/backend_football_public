@@ -137,8 +137,3 @@ public class AdminPlayersManageController {
         return "redirect:/admin/view/players";
     }
 }
-
-
-
-
-

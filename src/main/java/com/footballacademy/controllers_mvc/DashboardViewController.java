@@ -32,9 +32,3 @@ public class DashboardViewController {
         return "redirect:/admin/view/dashboard";
     }
 }
-
-
-
-
-
-

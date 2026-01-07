@@ -23,9 +23,3 @@ public interface ActivityRepository extends JpaRepository<Activity, Long> {
     @Query("SELECT a FROM Activity a WHERE YEAR(a.date) = :year AND MONTH(a.date) = :month")
     List<Activity> findByDateYearAndMonth(@Param("year") int year, @Param("month") int month);
 }
-
-
-
-
-
-

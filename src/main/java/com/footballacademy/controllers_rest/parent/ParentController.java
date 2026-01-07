@@ -235,9 +235,3 @@ public ResponseEntity<?> getAllParents() {
         }
     }
 }
-
-
-
-
-
-

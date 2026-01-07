@@ -38,9 +38,3 @@ public class DivisionDTOService {
         return mapper.toDetail(d);
     }
 }
-
-
-
-
-
-

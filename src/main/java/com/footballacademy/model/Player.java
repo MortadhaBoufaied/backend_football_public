@@ -111,9 +111,3 @@ public class Player {
     public Trainer getTrainer() { return trainer; }
     public void setTrainer(Trainer trainer) { this.trainer = trainer; }
 }
-
-
-
-
-
-

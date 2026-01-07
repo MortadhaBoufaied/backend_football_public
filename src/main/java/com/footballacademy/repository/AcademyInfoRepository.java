@@ -12,9 +12,3 @@ public interface AcademyInfoRepository extends JpaRepository<AcademyInfo, Long> 
     Optional<AcademyInfo> findTopByOrderByIdAsc();
 
 }
-
-
-
-
-
-

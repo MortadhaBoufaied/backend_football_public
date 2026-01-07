@@ -1,27 +1,122 @@
+
 <!DOCTYPE html>
-<html xmlns:th="http://www.thymeleaf.org">
-<head th:replace="admin/layout :: head(${pageTitle})"></head>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head th:replace="fragments/admin-head :: head('Chatbot Data')"></head>
 <body>
-<div th:replace="admin/layout :: layout(~{::section})">
-  <section>
-    <div class="h5 mb-0">Chatbot Data</div>
-    <div class="text-muted small mb-3">Manage chatbot datasets.</div>
-    <div class="card fa-card">
-      <div class="card-body">
-        <div class="fa-empty-state">
-          <i class="fa-solid fa-screwdriver-wrench"></i>
-          <div class="fw-semibold">UI Ready</div>
-          <div class="text-muted">Connect this page to your REST endpoints.</div>
-        </div>
-      </div>
+<div class="container-fluid py-4">
+    <div class="d-flex align-items-center mb-3">
+        <h1 class="h3 mb-0">Chatbot Data</h1>
+        <span class="ms-3 badge bg-secondary" th:text="${#lists.size(chatbotData)} + ' item(s)'">0 item(s)</span>
+        #
+        <i class="fa-solid fa-rotate"></i> Refresh
+        </a>
     </div>
-  </section>
+
+    <!-- Upload Form -->
+    <div class="card mb-4">
+        <div class="card-header d-flex align-items-center">
+            <i class="fa-solid fa-upload me-2"></i>
+            <strong>Add / Upload Chatbot Entry</strong>
+        </div>
+        <div class="card-body">
+            @{/admin/chatbot-data}
+            <div class="row g-3">
+                <div class="col-12 col-lg-6">
+                    <label class="form-label">Question <span class="text-danger">*</span></label>
+                    <input type="text" name="question" class="form-control" placeholder="e.g., How to register a player?" required>
+                </div>
+                <div class="col-12 col-lg-6">
+                    <label class="form-label">Tags</label>
+                    <input type="text" name="tags" class="form-control" placeholder="e.g., registration, fees, rules">
+                </div>
+                <div class="col-12">
+                    <label class="form-label">Answer <span class="text-danger">*</span></label>
+                    <textarea name="answer" class="form-control" rows="4" placeholder="Provide the answer in detail..." required></textarea>
+                </div>
+                <div class="col-12 col-lg-6">
+                    <label class="form-label">Attach File (optional)</label>
+                    <input type="file" name="file" class="form-control" accept=".pdf,.doc,.docx,.xls,.xlsx,.txt,.png,.jpg,.jpeg,.gif">
+                    <div class="form-text">
+                        Files are stored under <code>resources/Files/chatbotFiles</code> and served at <code>/chatbotFiles/...</code>
+                    </div>
+                </div>
+            </div>
+            <div class="mt-3 d-flex">
+                <button type="submit" class="btn btn-primary">
+                    <i class="fa-solid fa-floppy-disk"></i> Save
+                </button>
+                <button type="reset" class="btn btn-outline-secondary ms-2">
+                    <i class="fa-solid fa-eraser"></i> Reset
+                </button>
+            </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- List -->
+    <div class="card">
+        <div class="card-header d-flex align-items-center">
+            <i class="fa-solid fa-list me-2"></i>
+            <strong>Existing Entries</strong>
+            <input type="text" class="form-control form-control-sm ms-auto w-auto" id="searchBox" placeholder="Search...">
+        </div>
+
+        <div class="table-responsive">
+            <table class="table table-striped align-middle mb-0">
+                <thead class="table-light">
+                <tr>
+                    <th style="width: 60px;">#</th>
+                    <th style="min-width: 220px;">Question</th>
+                    <th>Answer (preview)</th>
+                    <th style="width: 180px;">Tags</th>
+                    <th style="width: 220px;">File</th>
+                    <th class="text-end" style="width: 180px;">Actions</th>
+                </tr>
+                </thead>
+                <tbody id="chatbotTbody">
+                <tr th:each="item, iterStat : ${chatbotData}" th:attr="data-id=${item.id}">
+                    <td th:text="${iterStat.index + 1}">1</td>
+                    <td><div class="fw-semibold" th:text="${item.question}">Question</div></td>
+                    <td><div class="text-truncate" style="max-width: 420px;" th:text="${item.answer}">Answer preview</div></td>
+                    <td><span th:text="${item.tags}" class="badge bg-info text-dark"></span></td>
+                    <td>
+                        <div th:if="${item.filePath != null}">
+                            ${item.filePath}
+                            <i class="fa-solid fa-file-arrow-down"></i> Open file
+                            </a>
+                            <div class="small text-muted mt-1" th:text="${item.filePath}">/chatbotFiles/uuid_name.ext</div>
+                        </div>
+                        <div th:if="${item.filePath == null}">
+                            <span class="text-muted">No file</span>
+                        </div>
+                    </td>
+                    <td class="text-end">
+                        @{
+                        <i class="fa-solid fa-magnifying-glass-chart"></i> Analyze
+                        </a>
+                        @{
+                        <button type="submit" class="btn btn-outline-danger btn-sm ms-1">
+                            <i class="fa-solid fa-trash"></i> Delete
+                        </button>
+                        </form>
+                    </td>
+                </tr>
+                <tr th:if="${#lists.isEmpty(chatbotData)}">
+                    <td colspan="100%" class="text-center text-muted py-4">No chatbot entries yet.</td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div class="card-footer">
+            <small class="text-muted">
+                Files are publicly served under <code>/chatbotFiles/**</code>. The security config permits static access.
+            </small>
+        </div>
+    </div>
 </div>
+
+<!-- Correct Thymeleaf script include -->
+@{/js/pages/chatbot-data.js}</script>
 </body>
 </html>
-
-
-
-
-
-

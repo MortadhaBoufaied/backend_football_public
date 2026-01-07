@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="admin/layout :: head(${pageTitle})"></head>
+<body>
+<div th:replace="admin/layout :: layout(~{::section})">
+  <section>
+    <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+      <div>
+        <div class="h5 mb-0">Players</div>
+        <div class="text-muted small">Manage players and view their profiles.</div>
+      </div>
+      <div class="d-flex gap-2">
+        <input id="playerSearch" class="form-control" placeholder="Search players…" style="min-width: 220px"/>
+        <select id="divisionFilter" class="form-select" style="min-width: 220px">
+  <option value="">All Divisions</option>
+</select>
+        <a class="btn btn-primary" th:href="@{/admin/view/players/new}"><i class="fa-solid fa-plus me-2"></i>Add</a>
+      </div>
+    </div>
+
+    <div class="card fa-card">
+      <div class="table-responsive">
+        <table class="table table-hover align-middle mb-0">
+          <thead>
+          <tr>
+            <th style="width:60px">Photo</th>
+            <th>Name</th>
+            <th>Position</th>
+            <th>Age</th>
+            <th>Division</th>
+            <th class="text-end">Actions</th>
+          </tr>
+          </thead>
+          <tbody id="playersTbody">
+          <tr><td colspan="6" class="text-center text-muted py-4">Loading…</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <script th:src="@{/js/pages/players.js}"></script>
+  </section>
+</div>
+</body>
+</html>
+
+
+
+
+
+

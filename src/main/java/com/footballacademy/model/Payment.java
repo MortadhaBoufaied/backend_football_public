@@ -54,9 +54,3 @@ public class Payment {
     public Long getParentId() { return parentId; }
     public void setParentId(Long parentId) { this.parentId = parentId; }
 }
-
-
-
-
-
-

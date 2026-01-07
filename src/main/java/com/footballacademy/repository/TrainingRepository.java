@@ -19,9 +19,3 @@ public interface TrainingRepository extends JpaRepository<Training, Long> {
     // ✅ Optional: search by session type
     List<Training> findBySessionType(String sessionType);
 }
-
-
-
-
-
-

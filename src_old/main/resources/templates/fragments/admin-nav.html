@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<body>
+<div th:fragment="adminNav">
+  <nav class="admin-nav">
+    <ul>
+      <li th:each="item : ${adminMenu}">
+        <a th:href="@{${item.path}}" th:classappend="${activeMenu} == ${item.key} ? ' active' : ''">
+          <i th:if="${item.icon} != null" th:class="${item.icon}"></i>
+          <span th:text="${item.label}">Menu</span>
+        </a>
+      </li>
+    </ul>
+  </nav>
+</div>
+</body>
+</html>
+
+

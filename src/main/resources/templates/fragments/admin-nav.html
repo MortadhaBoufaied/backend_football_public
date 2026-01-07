@@ -5,7 +5,7 @@
   <nav class="admin-nav">
     <ul>
       <li th:each="item : ${adminMenu}">
-        <a th:href="@{${item.path}}" th:classappend="${activeMenu} == ${item.key} ? ' active' : ''">
+        <a th:href="@{${item.path}}" th:classappend="${activeMenu} == ${item.key? ' active' : ''}  ">
           <i th:if="${item.icon} != null" th:class="${item.icon}"></i>
           <span th:text="${item.label}">Menu</span>
         </a>
@@ -15,5 +15,3 @@
 </div>
 </body>
 </html>
-
-

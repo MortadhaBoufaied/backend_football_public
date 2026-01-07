@@ -1,6 +1,9 @@
+
 package com.footballacademy.controllers_mvc;
 
 import com.footballacademy.security.UserPrincipal;
+import com.footballacademy.services.trainer.TrainerService;
+import com.footballacademy.repository.DivisionRepository;
 import com.footballacademy.util.MediaUrlUtil;
 import jakarta.servlet.http.HttpServletRequest;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
@@ -12,7 +15,13 @@ import org.springframework.web.bind.annotation.*;
 @RequestMapping("/admin/view")
 public class TrainersViewController {
 
-    // Removed: @GetMapping("/trainers") list() — AdminPagesController serves the list page.
+    private final TrainerService trainerService;
+    private final DivisionRepository divisionRepository;
+
+    public TrainersViewController(TrainerService trainerService, DivisionRepository divisionRepository) {
+        this.trainerService = trainerService;
+        this.divisionRepository = divisionRepository;
+    }
 
     @GetMapping("/trainers/new")
     public String create(@AuthenticationPrincipal UserPrincipal principal,
@@ -24,6 +33,8 @@ public class TrainersViewController {
         model.addAttribute("pageTitle", "Add Trainer");
         model.addAttribute("user", principal.getUser());
         model.addAttribute("editId", null);
+        model.addAttribute("trainerForm", null);
+        model.addAttribute("divisions", divisionRepository.findAll());
         return "admin/trainers/form";
     }
 
@@ -38,10 +49,8 @@ public class TrainersViewController {
         model.addAttribute("pageTitle", "Edit Trainer");
         model.addAttribute("user", principal.getUser());
         model.addAttribute("editId", id);
+        model.addAttribute("trainerForm", trainerService.getTrainerCombinedById(id));
+        model.addAttribute("divisions", divisionRepository.findAll());
         return "admin/trainers/form";
     }
 }
-
-
-
-

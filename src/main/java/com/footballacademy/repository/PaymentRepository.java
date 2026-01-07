@@ -23,9 +23,3 @@ public interface PaymentRepository extends JpaRepository<Payment, Long> {
     @Query("SELECT p FROM Payment p WHERE YEAR(p.mois) = :year AND MONTH(p.mois) = :month")
     List<Payment> findByMonth(@Param("year") int year, @Param("month") int month);
 }
-
-
-
-
-
-

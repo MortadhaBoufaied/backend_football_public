@@ -1,0 +1,19 @@
+
+.auth-body{
+    min-height:100vh;
+    background: radial-gradient(900px 500px at 15% 10%, rgba(110,168,254,.25), transparent 60%),
+                radial-gradient(900px 420px at 90% 20%, rgba(32,201,151,.20), transparent 55%),
+                linear-gradient(180deg, #070b14, #0b1220);
+    color: #e9eef8;
+}
+.auth-logo{
+    width:44px; height:44px; display:grid; place-items:center;
+    border-radius:14px;
+    background: linear-gradient(135deg, rgba(110,168,254,.35), rgba(32,201,151,.25));
+    border:1px solid rgba(255,255,255,.12);
+    font-size:22px;
+}
+.card{background: rgba(255,255,255,.06); border:1px solid rgba(255,255,255,.12); color:#e9eef8;}
+.form-control{background: rgba(255,255,255,.06); border:1px solid rgba(255,255,255,.12); color:#e9eef8;}
+.form-control::placeholder{color: rgba(233,238,248,.55);} 
+.btn-primary{background: linear-gradient(135deg, rgba(110,168,254,.95), rgba(32,201,151,.78)); border:none;}

@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{admin/layout :: layout(pageTitle='Add Parent', content=~{::content})}">
+<body>
+<th:block th:fragment="content">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <div>
+            <h4 class="mb-1" th:text="${pageTitle}">Add Parent</h4>
+            <p class="text-muted mb-0" th:text="${pageTitle == 'Add Parent' ? 'Create a new parent account' : 'Update parent information'}">
+                Create a new parent account
+            </p>
+        </div>
+        <div>
+            <a th:href="@{/admin/parents}" class="btn btn-outline-secondary">
+                <i class="fas fa-arrow-left me-2"></i>Back to Parents
+            </a>
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col-lg-8">
+            <div class="card">
+                <div class="card-header">
+                    <h5 class="mb-0">Parent Information</h5>
+                </div>
+                <div class="card-body">
+                    <form id="mainForm" data-ajax="true" data-redirect="/admin/view/parents" th:attr="action=${editId != null} ? '/api/admin/parents/' + ${editId} : '/api/admin/parents', data-method=${editId != null} ? 'PUT' : 'POST', data-load-url=${editId != null} ? '/api/admin/parents/' + ${editId} : null" method="post">
+                        <!-- Basic Information -->
+                        <h6 class="mb-3">Basic Information</h6>
+                        <div class="row g-3">
+                            <div class="col-md-6">
+                                <label class="form-label">Full Name <span class="text-danger">*</span></label>
+                                <input type="text" class="form-control" name="user.nom" required>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label">Email <span class="text-danger">*</span></label>
+                                <input type="email" class="form-control" name="user.email" required>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label">Password <span class="text-danger">*</span></label>
+                                <input type="password" class="form-control" name="user.mdp" required minlength="6">
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label">Phone Number <span class="text-danger">*</span></label>
+                                <input type="tel" class="form-control" name="user.tel" required>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label">Date of Birth</label>
+                                <input type="date" class="form-control" name="user.dateNaiss">
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label">Emergency Contact</label>
+                                <input type="text" class="form-control" name="emergencyContact">
+                            </div>
+                            <div class="col-12">
+                                <label class="form-label">Address</label>
+                                <textarea class="form-control" name="address" rows="2" placeholder="Full residential address..."></textarea>
+                            </div>
+                        </div>
+
+                        <!-- Children Assignment -->
+                        <hr class="my-4">
+                        <h6 class="mb-3">Children Assignment</h6>
+                        <div class="row g-3">
+                            <div class="col-12">
+                                <label class="form-label">Assign Children</label>
+                                <div id="childrenList" class="border rounded p-3" style="max-height: 200px; overflow-y: auto;">
+                                    <div class="text-center text-muted py-3">
+                                        <div class="loading-spinner"></div>
+                                        <p class="mt-2 mb-0">Loading available players...</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-12">
+                                <div class="form-text">
+                                    Select the children (players) that belong to this parent. You can assign multiple children to the same parent.
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Communication Preferences -->
+                        <hr class="my-4">
+                        <h6 class="mb-3">Communication Preferences</h6>
+                        <div class="row g-3">
+                            <div class="col-md-6">
+                                <div class="form-check">
+                                    <input class="form-check-input" type="checkbox" name="emailNotifications" id="emailNotifications" checked>
+                                    <label class="form-check-label" for="emailNotifications">
+                                        Email Notifications
+                                    </label>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="form-check">
+                                    <input class="form-check-input" type="checkbox" name="smsNotifications" id="smsNotifications">
+                                    <label class="form-check-label" for="smsNotifications">
+                                        SMS Notifications
+                                    </label>
+                                </div>
+                            </div>
+                            <div class="col-12">
+                                <div class="form-check">
+                                    <input class="form-check-input" type="checkbox" name="paymentReminders" id="paymentReminders" checked>
+                                    <label class="form-check-label" for="paymentReminders">
+                                        Payment Reminders
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-lg-4">
+            <div class="card">
+                <div class="card-header">
+                    <h5 class="mb-0">Actions</h5>
+                </div>
+                <div class="card-body">
+                    <div class="d-grid gap-2">
+                        <button type="submit" form="parentForm" class="btn btn-primary">
+                            <i class="fas fa-save me-2"></i>
+                            <span th:text="${pageTitle == 'Add Parent' ? 'Create Parent' : 'Update Parent'}">Create Parent</span>
+                        </button>
+                        <button type="reset" form="parentForm" class="btn btn-outline-secondary">
+                            <i class="fas fa-redo me-2"></i>Reset Form
+                        </button>
+                        <a th:href="@{/admin/parents}" class="btn btn-outline-danger">
+                            <i class="fas fa-times me-2"></i>Cancel
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card mt-4">
+                <div class="card-header">
+                    <h5 class="mb-0">Quick Tips</h5>
+                </div>
+                <div class="card-body">
+                    <div class="alert alert-info">
+                        <i class="fas fa-info-circle me-2"></i>
+                        Parents can monitor their children's progress, receive updates, and make payments through their account.
+                    </div>
+                    <div class="alert alert-warning">
+                        <i class="fas fa-exclamation-triangle me-2"></i>
+                        Ensure the parent's contact information is accurate for emergency situations.
+                    </div>
+                </div>
+            </div>
+
+            <!-- Assigned Children Preview -->
+            <div class="card mt-4">
+                <div class="card-header">
+                    <h5 class="mb-0">Selected Children</h5>
+                </div>
+                <div class="card-body">
+                    <div id="selectedChildren" class="text-muted">
+                        No children selected
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let availablePlayers = [];
+
+        document.addEventListener('DOMContentLoaded', function() {
+            loadAvailablePlayers();
+        });
+
+        async function loadAvailablePlayers() {
+            try {
+                const players = await AdminUtils.apiCall('/players');
+                availablePlayers = players;
+                renderChildrenList(players);
+            } catch (error) {
+                console.error('Failed to load players:', error);
+                AdminUtils.showError('Failed to load available players');
+            }
+        }
+
+        function renderChildrenList(players) {
+            const container = document.getElementById('childrenList');
+
+            if (!players || players.length === 0) {
+                container.innerHTML = `
+                        <div class="text-center text-muted py-3">
+                            <i class="fas fa-users fa-2x mb-2"></i>
+                            <p>No players available for assignment</p>
+                        </div>
+                    `;
+                return;
+            }
+
+            container.innerHTML = players.map(player => `
+                    <div class="form-check mb-2">
+                        <input class="form-check-input child-checkbox" type="checkbox"
+                               value="${player.id}" id="child-${player.id}"
+                               onchange="updateSelectedChildren()">
+                        <label class="form-check-label" for="child-${player.id}">
+                            <strong>${player.user?.nom || 'Unknown Player'}</strong>
+                            <br>
+                            <small class="text-muted">
+                                ${player.position || 'No position'} • ${player.age || 'N/A'} years • ${player.division?.nom || 'No division'}
+                            </small>
+                        </label>
+                    </div>
+                `).join('');
+        }
+
+        function updateSelectedChildren() {
+            const selectedChildren = document.querySelectorAll('.child-checkbox:checked');
+            const container = document.getElementById('selectedChildren');
+
+            if (selectedChildren.length === 0) {
+                container.innerHTML = 'No children selected';
+                return;
+            }
+
+            const childrenList = Array.from(selectedChildren).map(checkbox => {
+                const playerId = checkbox.value;
+                const player = availablePlayers.find(p => p.id == playerId);
+                return player ? player.user?.nom : 'Unknown Player';
+            }).join(', ');
+
+            container.innerHTML = childrenList;
+        }
+
+        // Handle form submission to include selected children
+        document.getElementById('parentForm').addEventListener('submit', function(e) {
+            const selectedChildren = Array.from(document.querySelectorAll('.child-checkbox:checked'))
+                .map(checkbox => checkbox.value);
+
+            // Add hidden inputs for selected children
+            selectedChildren.forEach(childId => {
+                const input = document.createElement('input');
+                input.type = 'hidden';
+                input.name = 'childrenIds';
+                input.value = childId;
+                this.appendChild(input);
+            });
+        });
+    </script>
+<script th:src="@{/js/pages/form_edit_loader.js}"></script>
+</th:block>
+</body>
+</html>
+
+
+
+
+
+

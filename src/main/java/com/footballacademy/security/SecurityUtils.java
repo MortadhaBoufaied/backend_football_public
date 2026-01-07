@@ -26,9 +26,3 @@ public class SecurityUtils {
                 .anyMatch(grantedAuthority -> grantedAuthority.getAuthority().equals("ROLE_ADMIN"));
     }
 }
-
-
-
-
-
-

@@ -10,9 +10,3 @@ public final class PlayerImageDefaults {
         return (playerImageUrl == null || playerImageUrl.isBlank()) ? DEFAULT_PLAYER_IMAGE : playerImageUrl;
     }
 }
-
-
-
-
-
-

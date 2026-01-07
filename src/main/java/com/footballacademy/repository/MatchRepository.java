@@ -16,9 +16,3 @@ public interface MatchRepository extends JpaRepository<Match, Long> {
     // Matches in a specific date range
     List<Match> findByDateBetweenOrderByDateAsc(LocalDate startDate, LocalDate endDate);
 }
-
-
-
-
-
-

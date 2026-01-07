@@ -150,9 +150,3 @@ public class TrainingController {
         }
     }
 }
-
-
-
-
-
-

@@ -88,9 +88,3 @@ public class ActivityService {
             throw new RuntimeException("Activity title is required");
     }
 }
-
-
-
-
-
-

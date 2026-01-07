@@ -1,76 +1,80 @@
+
 package com.footballacademy.services.chatbot;
 
 import com.footballacademy.model.ChatbotData;
 import com.footballacademy.repository.ChatbotDataRepository;
 import org.springframework.stereotype.Service;
-import org.springframework.transaction.annotation.Transactional;
+import org.springframework.web.multipart.MultipartFile;
 
-import java.time.LocalDateTime;
-import java.util.Collections;
+import java.io.IOException;
+import java.nio.file.*;
 import java.util.List;
+import java.util.UUID;
 
 @Service
-@Transactional
 public class ChatbotDataService {
 
-    private final ChatbotDataRepository chatbotDataRepository;
+    private final ChatbotDataRepository repository;
 
-    public ChatbotDataService(ChatbotDataRepository chatbotDataRepository) {
-        this.chatbotDataRepository = chatbotDataRepository;
+    private final Path storageDir = Paths.get("src/main/resources/Files/chatbotFiles")
+            .toAbsolutePath()
+            .normalize();
+
+    public ChatbotDataService(ChatbotDataRepository repository) {
+        this.repository = repository;
+        try {
+            Files.createDirectories(storageDir);
+        } catch (IOException e) {
+            throw new RuntimeException("Failed to create chatbot files storage directory: " + storageDir, e);
+        }
     }
 
-    public ChatbotData uploadData(ChatbotData chatbotData) {
-        validateChatbotData(chatbotData);
-        chatbotData.setUploadedAt(LocalDateTime.now());
-        return chatbotDataRepository.save(chatbotData);
+    public String storeChatbotFile(MultipartFile file) {
+        if (file == null || file.isEmpty()) return null;
+        String originalName = file.getOriginalFilename() == null ? "file" : file.getOriginalFilename();
+        String safeName = originalName.replaceAll("[\\r\\n]", "_").trim();
+        String storedName = UUID.randomUUID() + "_" + safeName;
+
+        Path target = storageDir.resolve(storedName);
+        try {
+            Files.copy(file.getInputStream(), target, StandardCopyOption.REPLACE_EXISTING);
+        } catch (IOException e) {
+            throw new RuntimeException("Failed to store chatbot file: " + safeName, e);
+        }
+        return "/chatbotFiles/" + storedName;
     }
 
-    public List<ChatbotData> getAllData() {
-        List<ChatbotData> data = chatbotDataRepository.findAll();
-        return data != null ? data : Collections.emptyList();
-    }
-
-    public ChatbotData getDataById(Long id) {
-        return chatbotDataRepository.findById(id)
-                .orElseThrow(() -> new RuntimeException("Chatbot data not found with id: " + id));
+    public ChatbotData uploadData(ChatbotData data) {
+        if (data == null) throw new RuntimeException("Chatbot data cannot be null");
+        return repository.save(data);
     }
 
     public void deleteData(Long id) {
+        ChatbotData existing = repository.findById(id)
+                .orElseThrow(() -> new RuntimeException("Chatbot data not found: " + id));
+
+        if (existing.getFilePath() != null && !existing.getFilePath().isBlank()) {
+            String rel = existing.getFilePath();
+            if (rel.startsWith("/chatbotFiles/")) {
+                Path filePath = storageDir.resolve(Path.of(rel.substring("/chatbotFiles/".length())));
+                try { Files.deleteIfExists(filePath); } catch (IOException ignored) {}
+            }
+        }
+        repository.deleteById(id);
+    }
+
+    public ChatbotData getDataById(Long id) {
+        return repository.findById(id)
+                .orElseThrow(() -> new RuntimeException("Chatbot data not found: " + id));
+    }
+
+    public List<ChatbotData> getAllData() {
+        return repository.findAll();
+    }
+
+    public String analyzeData(Long id) {
         ChatbotData data = getDataById(id);
-        chatbotDataRepository.delete(data);
-    }
-
-    public String analyzeData(Long chatbotDataId) {
-        ChatbotData data = getDataById(chatbotDataId);
-        return "Analysis completed for file: " + data.getFileName() +
-                "\nFile type: " + data.getFileType() +
-                "\nDescription: " + (data.getDescription() != null ? data.getDescription() : "No description") +
-                "\nUploaded at: " + data.getUploadedAt();
-    }
-
-    public List<ChatbotData> getDataByFileType(String fileType) {
-        List<ChatbotData> data = chatbotDataRepository.findByFileType(fileType);
-        return data != null ? data : Collections.emptyList();
-    }
-
-    public List<ChatbotData> getRecentData(int days) {
-        LocalDateTime since = LocalDateTime.now().minusDays(days);
-        List<ChatbotData> data = chatbotDataRepository.findByUploadedAtAfter(since);
-        return data != null ? data : Collections.emptyList();
-    }
-
-    private void validateChatbotData(ChatbotData chatbotData) {
-        if (chatbotData.getFileName() == null || chatbotData.getFileName().trim().isEmpty())
-            throw new RuntimeException("File name is required");
-        if (chatbotData.getFileType() == null || chatbotData.getFileType().trim().isEmpty())
-            throw new RuntimeException("File type is required");
-        if (chatbotData.getFilePath() == null || chatbotData.getFilePath().trim().isEmpty())
-            throw new RuntimeException("File path is required");
+        return "Analysis for ID " + id + ": question length=" +
+                (data.getQuestion() == null ? 0 : data.getQuestion().length());
     }
 }
-
-
-
-
-
-

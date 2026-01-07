@@ -53,5 +53,3 @@ public class AdminModulesController {
         return Character.toUpperCase(t.charAt(0)) + t.substring(1);
     }
 }
-
-

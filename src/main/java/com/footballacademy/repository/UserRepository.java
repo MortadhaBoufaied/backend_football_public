@@ -21,9 +21,3 @@ public interface UserRepository extends JpaRepository<User, Long> {
     @Query("select u from User u where lower(u.nom) like lower(concat('%', :q, '%')) or lower(u.email) like lower(concat('%', :q, '%'))")
     List<User> searchByNomOrEmail(@Param("q") String q);
 }
-
-
-
-
-
-

@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{admin/layout :: layout(pageTitle='Add Trainer', content=~{::content})}">
+<body>
+<th:block th:fragment="content">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <div>
+            <h4 class="mb-1" th:text="${pageTitle}">Add Trainer</h4>
+            <p class="text-muted mb-0" th:text="${pageTitle == 'Add Trainer' ? 'Create a new trainer account' : 'Update trainer information'}">
+                Create a new trainer account
+            </p>
+        </div>
+        <div>
+            <a th:href="@{/admin/trainers}" class="btn btn-outline-secondary">
+                <i class="fas fa-arrow-left me-2"></i>Back to Trainers
+            </a>
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col-lg-8">
+            <div class="card">
+                <div class="card-header">
+                    <h5 class="mb-0">Trainer Information</h5>
+                </div>
+                <div class="card-body">
+                    <form id="mainForm" data-ajax="true" data-redirect="/admin/view/trainers" th:attr="action=${editId != null} ? '/api/admin/trainers/' + ${editId} : '/api/admin/trainers', data-method=${editId != null} ? 'PUT' : 'POST', data-load-url=${editId != null} ? '/api/admin/trainers/' + ${editId} : null" method="post">
+                        <!-- Basic Information -->
+                        <h6 class="mb-3">Basic Information</h6>
+                        <div class="row g-3">
+                            <div class="col-md-6">
+                                <label class="form-label">Full Name <span class="text-danger">*</span></label>
+                                <input type="text" class="form-control" name="user.nom" required>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label">Email <span class="text-danger">*</span></label>
+                                <input type="email" class="form-control" name="user.email" required>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label">Password <span class="text-danger">*</span></label>
+                                <input type="password" class="form-control" name="user.mdp" required minlength="6">
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label">Phone Number</label>
+                                <input type="tel" class="form-control" name="user.tel">
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label">Date of Birth</label>
+                                <input type="date" class="form-control" name="user.dateNaiss">
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label">Nationality</label>
+                                <input type="text" class="form-control" name="nationality">
+                            </div>
+                        </div>
+
+                        <!-- Professional Information -->
+                        <hr class="my-4">
+                        <h6 class="mb-3">Professional Information</h6>
+                        <div class="row g-3">
+                            <div class="col-md-6">
+                                <label class="form-label">Speciality <span class="text-danger">*</span></label>
+                                <select class="form-select" name="speciality" required>
+                                    <option value="">Select Speciality</option>
+                                    <option value="Goalkeeping">Goalkeeping</option>
+                                    <option value="Defense">Defense</option>
+                                    <option value="Midfield">Midfield</option>
+                                    <option value="Attack">Attack</option>
+                                    <option value="Fitness">Fitness</option>
+                                    <option value="Tactical">Tactical</option>
+                                    <option value="General">General</option>
+                                </select>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label">License Level</label>
+                                <select class="form-select" name="license">
+                                    <option value="">Select License</option>
+                                    <option value="UEFA A">UEFA A</option>
+                                    <option value="UEFA B">UEFA B</option>
+                                    <option value="UEFA C">UEFA C</option>
+                                    <option value="National A">National A</option>
+                                    <option value="National B">National B</option>
+                                    <option value="National C">National C</option>
+                                    <option value="Youth License">Youth License</option>
+                                </select>
+                            </div>
+                            <div class="col-12">
+                                <label class="form-label">Experience</label>
+                                <textarea class="form-control" name="experience" rows="3" placeholder="Describe the trainer's experience and background..."></textarea>
+                            </div>
+                            <div class="col-12">
+                                <label class="form-label">Notes</label>
+                                <textarea class="form-control" name="notes" rows="2" placeholder="Additional notes about the trainer..."></textarea>
+                            </div>
+                        </div>
+
+                        <!-- Availability -->
+                        <hr class="my-4">
+                        <h6 class="mb-3">Availability</h6>
+                        <div class="row g-3">
+                            <div class="col-12">
+                                <label class="form-label">Working Days</label>
+                                <div class="row">
+                                    <div class="col-md-2 col-4 mb-2">
+                                        <div class="form-check">
+                                            <input class="form-check-input" type="checkbox" name="workingDays" value="monday" id="monday">
+                                            <label class="form-check-label" for="monday">Monday</label>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-2 col-4 mb-2">
+                                        <div class="form-check">
+                                            <input class="form-check-input" type="checkbox" name="workingDays" value="tuesday" id="tuesday">
+                                            <label class="form-check-label" for="tuesday">Tuesday</label>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-2 col-4 mb-2">
+                                        <div class="form-check">
+                                            <input class="form-check-input" type="checkbox" name="workingDays" value="wednesday" id="wednesday">
+                                            <label class="form-check-label" for="wednesday">Wednesday</label>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-2 col-4 mb-2">
+                                        <div class="form-check">
+                                            <input class="form-check-input" type="checkbox" name="workingDays" value="thursday" id="thursday">
+                                            <label class="form-check-label" for="thursday">Thursday</label>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-2 col-4 mb-2">
+                                        <div class="form-check">
+                                            <input class="form-check-input" type="checkbox" name="workingDays" value="friday" id="friday">
+                                            <label class="form-check-label" for="friday">Friday</label>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-2 col-4 mb-2">
+                                        <div class="form-check">
+                                            <input class="form-check-input" type="checkbox" name="workingDays" value="saturday" id="saturday">
+                                            <label class="form-check-label" for="saturday">Saturday</label>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label">Preferred Working Hours</label>
+                                <div class="input-group">
+                                    <input type="time" class="form-control" name="startTime" value="09:00">
+                                    <span class="input-group-text">to</span>
+                                    <input type="time" class="form-control" name="endTime" value="17:00">
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label">Maximum Players</label>
+                                <input type="number" class="form-control" name="maxPlayers" min="1" max="50" value="15">
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-lg-4">
+            <div class="card">
+                <div class="card-header">
+                    <h5 class="mb-0">Actions</h5>
+                </div>
+                <div class="card-body">
+                    <div class="d-grid gap-2">
+                        <button type="submit" form="trainerForm" class="btn btn-primary">
+                            <i class="fas fa-save me-2"></i>
+                            <span th:text="${pageTitle == 'Add Trainer' ? 'Create Trainer' : 'Update Trainer'}">Create Trainer</span>
+                        </button>
+                        <button type="reset" form="trainerForm" class="btn btn-outline-secondary">
+                            <i class="fas fa-redo me-2"></i>Reset Form
+                        </button>
+                        <a th:href="@{/admin/trainers}" class="btn btn-outline-danger">
+                            <i class="fas fa-times me-2"></i>Cancel
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card mt-4">
+                <div class="card-header">
+                    <h5 class="mb-0">Quick Tips</h5>
+                </div>
+                <div class="card-body">
+                    <div class="alert alert-info">
+                        <i class="fas fa-info-circle me-2"></i>
+                        <strong>License Levels:</strong><br>
+                        • UEFA A: Highest level<br>
+                        • UEFA B: Professional level<br>
+                        • UEFA C: Grassroots level
+                    </div>
+                    <div class="alert alert-warning">
+                        <i class="fas fa-exclamation-triangle me-2"></i>
+                        Ensure the trainer's speciality matches their assigned players' needs.
+                    </div>
+                </div>
+            </div>
+
+            <!-- Speciality Guide -->
+            <div class="card mt-4">
+                <div class="card-header">
+                    <h5 class="mb-0">Speciality Guide</h5>
+                </div>
+                <div class="card-body">
+                    <small class="text-muted">
+                        <strong>Goalkeeping:</strong> Focus on goalkeeper training<br>
+                        <strong>Defense:</strong> Defensive tactics and skills<br>
+                        <strong>Midfield:</strong> Playmaking and control<br>
+                        <strong>Attack:</strong> Scoring and offensive plays<br>
+                        <strong>Fitness:</strong> Physical conditioning<br>
+                        <strong>Tactical:</strong> Game strategy and analysis
+                    </small>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Add any specific initialization for the trainer form
+        });
+    </script>
+<script th:src="@{/js/pages/form_edit_loader.js}"></script>
+</th:block>
+</body>
+</html>
+
+
+
+
+
+

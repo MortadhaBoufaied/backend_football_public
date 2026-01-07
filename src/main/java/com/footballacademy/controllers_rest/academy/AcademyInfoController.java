@@ -68,9 +68,3 @@ public class AcademyInfoController {
         return ResponseEntity.ok(divisions);
     }
 }
-
-
-
-
-
-

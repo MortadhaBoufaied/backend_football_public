@@ -167,9 +167,3 @@ public class AcademyInfo {
     public List<Long> getDivisionsList() { return divisionsList; }
     public void setDivisionsList(List<Long> divisionsList) { this.divisionsList = divisionsList; }
 }
-
-
-
-
-
-

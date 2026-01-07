@@ -1,27 +1,53 @@
+
 <!DOCTYPE html>
-<html xmlns:th="http://www.thymeleaf.org">
-<head th:replace="admin/layout :: head(${pageTitle})"></head>
-<body>
-<div th:replace="admin/layout :: layout(~{::section})">
-  <section>
-    <div class="h5 mb-0">Divisions</div>
-    <div class="text-muted small mb-3">Manage divisions.</div>
-    <div class="card fa-card">
-      <div class="card-body">
-        <div class="fa-empty-state">
-          <i class="fa-solid fa-screwdriver-wrench"></i>
-          <div class="fw-semibold">UI Ready</div>
-          <div class="text-muted">Connect this page to your REST endpoints.</div>
+<html lang="en" xmlns:th="http://www.thymeleaf.org" th:replace="~{admin/fragments/layout :: layout(${pageTitle}, ~{::section})}">
+<section>
+    <div class="row g-3">
+        <div class="col-12 col-lg-8">
+            <div class="card shadow-sm border-0">
+                <div class="card-body">
+                    <div class="d-flex justify-content-between align-items-center mb-3">
+                        <h2 class="h6 mb-0">Divisions</h2>
+                    </div>
+                    <div class="table-responsive">
+                        <table class="table table-hover align-middle" data-fa-search="#globalSearch">
+                            <thead class="table-light">
+                            <tr>
+                                <th>Name</th>
+                                <th>Category</th>
+                                <th>Players</th>
+                                <th>Avg age</th>
+                            </tr>
+                            </thead>
+                            <tbody>
+                            <tr th:each="d : ${divisions}">
+                                <td class="fw-semibold" th:text="${d.nom}">Division</td>
+                                <td th:text="${d.categorie}">—</td>
+                                <td><span class="badge text-bg-light" th:text="${d.playerCount}">0</span></td>
+                                <td th:text="${d.averageAge != null ? #numbers.formatDecimal(d.averageAge,1,1) : '—'}">—</td>
+                            </tr>
+                            <tr th:if="${divisions == null or #lists.isEmpty(divisions)}">
+                                <td colspan="4" class="text-center text-muted py-4">No divisions found.</td>
+                            </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
         </div>
-      </div>
+        <div class="col-12 col-lg-4">
+            <div class="card shadow-sm border-0">
+                <div class="card-body">
+                    <h2 class="h6">Create division</h2>
+                    <form method="post" th:action="@{/admin/divisions}" class="vstack gap-2">
+                        <input class="form-control" name="nom" placeholder="Name" required />
+                        <input class="form-control" name="categorie" placeholder="Category" required />
+                        <button class="btn btn-primary" type="submit">Create</button>
+                    </form>
+                    <div class="small text-muted mt-2">Uses <code>DivisionService</code>.</div>
+                </div>
+            </div>
+        </div>
     </div>
-  </section>
-</div>
-</body>
+</section>
 </html>
-
-
-
-
-
-

@@ -6,9 +6,3 @@ public record SendMessageRequest(
         String content,
         String clientTempId
 ) {}
-
-
-
-
-
-

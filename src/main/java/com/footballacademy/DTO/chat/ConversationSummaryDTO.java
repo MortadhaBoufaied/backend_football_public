@@ -12,9 +12,3 @@ public record ConversationSummaryDTO(
         long unreadCount,
         LocalDateTime updatedAt
 ) {}
-
-
-
-
-
-

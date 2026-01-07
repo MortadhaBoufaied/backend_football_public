@@ -41,9 +41,3 @@ public class ActivityDTO {
     private String location;
 
 }
-
-
-
-
-
-

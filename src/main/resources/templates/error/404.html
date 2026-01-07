@@ -1,0 +1,13 @@
+
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org" th:replace="~{admin/fragments/layout :: layout('Not Found', ~{::section})}">
+<section>
+    <div class="card border-0 shadow-sm">
+        <div class="card-body p-4">
+            <h2 class="h4">404 — Page not found</h2>
+            <p class="text-muted">The page you’re looking for doesn’t exist or was moved.</p>
+            <a class="btn btn-primary" th:href="@{/admin/view/dashboard}">Back to dashboard</a>
+        </div>
+    </div>
+</section>
+</html>

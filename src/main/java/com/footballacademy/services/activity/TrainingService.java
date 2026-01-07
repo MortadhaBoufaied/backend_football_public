@@ -63,9 +63,3 @@ public class TrainingService {
         return trainings != null ? trainings : Collections.emptyList();
     }
 }
-
-
-
-
-
-

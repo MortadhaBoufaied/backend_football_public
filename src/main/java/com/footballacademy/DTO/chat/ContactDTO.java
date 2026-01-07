@@ -7,9 +7,3 @@ public record ContactDTO(
         String role,
         Long divisionId
 ) {}
-
-
-
-
-
-

@@ -76,4 +76,3 @@ public class TrainerController {
         return ResponseEntity.status(HttpStatus.CREATED).body(created);
     }
 }
-

@@ -41,7 +41,3 @@ public class ActivitiesViewController {
         return "admin/activities/form";
     }
 }
-
-
-
-

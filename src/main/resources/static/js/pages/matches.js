@@ -47,7 +47,3 @@
   if(search) search.addEventListener('input', render);
   await load();
 })();
-
-
-
-

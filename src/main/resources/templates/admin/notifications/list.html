@@ -1,45 +1,49 @@
+
 <!DOCTYPE html>
-<html xmlns:th="http://www.thymeleaf.org">
-<head th:replace="admin/layout :: head(${pageTitle})"></head>
-<body>
-<div th:replace="admin/layout :: layout(~{::section})">
-  <section>
-    <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
-      <div>
-        <div class="h5 mb-0">Notifications</div>
-        <div class="text-muted small">Manage notifications (mark read / delete).</div>
-      </div>
-      <div class="d-flex gap-2">
-        <input id="notificationSearch" class="form-control" placeholder="Search…" style="min-width: 220px"/>
-        
-      </div>
+<html lang="en" xmlns:th="http://www.thymeleaf.org" th:replace="~{admin/fragments/layout :: layout(${pageTitle}, ~{::section})}">
+<section>
+    <div class="row g-3">
+        <div class="col-12 col-lg-5">
+            <div class="card shadow-sm border-0">
+                <div class="card-body">
+                    <h2 class="h6">Send notification</h2>
+                    <form method="post" th:action="@{/admin/notifications}" class="vstack gap-2">
+                        <input class="form-control" name="title" placeholder="Title" required />
+                        <textarea class="form-control" name="content" rows="4" placeholder="Message" required></textarea>
+                        <input class="form-control" type="number" name="userId" placeholder="Target user ID" required />
+                        <button class="btn btn-primary" type="submit">Send</button>
+                    </form>
+                    <div class="small text-muted mt-2">Uses <code>NotificationService</code>.</div>
+                </div>
+            </div>
+        </div>
+        <div class="col-12 col-lg-7">
+            <div class="card shadow-sm border-0">
+                <div class="card-body">
+                    <div class="d-flex justify-content-between align-items-center mb-2">
+                        <h2 class="h6 mb-0">Your notifications</h2>
+                        <span class="badge text-bg-danger" th:text="${unreadCount}">0</span>
+                    </div>
+                    <div class="list-group list-group-flush">
+                        <div class="list-group-item" th:each="n : ${notifications}">
+                            <div class="d-flex justify-content-between">
+                                <div>
+                                    <div class="fw-semibold" th:text="${n.title}">Title</div>
+                                    <div class="text-muted small" th:text="${n.content}">Content</div>
+                                </div>
+                                <div class="text-end">
+                                    <span class="badge" th:classappend="${n.read} ? ' text-bg-light' : ' text-bg-warning'" th:text="${n.read} ? 'READ' : 'UNREAD'"></span>
+                                    <form method="post" th:action="@{/admin/notifications/{id}/read(id=${n.id})}" th:if="${!n.read}">
+                                        <button class="btn btn-sm btn-link" type="submit">Mark read</button>
+                                    </form>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="list-group-item text-muted" th:if="${notifications == null or #lists.isEmpty(notifications)}">No notifications.</div>
+                    </div>
+                </div>
+            </div>
+        </div>
     </div>
-
-    <div class="card fa-card">
-      <div class="table-responsive">
-        <table id="notificationsTable" class="table table-hover align-middle mb-0">
-          <thead>
-          <tr>
-            <th>Title</th>
-            <th>User</th>
-            <th>Created</th>
-            <th>Read</th>
-            <th class="text-end">Actions</th>
-          </tr>
-          </thead>
-          <tbody>
-          <tr><td colspan="5" class="text-center text-muted py-4">Loading…</td></tr>
-          </tbody>
-        </table>
-      </div>
-    </div>
-
-    <script th:src="@{/js/pages/notifications.js}"></script>
-  </section>
-</div>
-</body>
+</section>
 </html>
-
-
-
-

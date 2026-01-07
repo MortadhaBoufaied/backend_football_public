@@ -24,9 +24,3 @@ public final class MediaUrlUtil {
         return baseUrl(request) + p;
     }
 }
-
-
-
-
-
-

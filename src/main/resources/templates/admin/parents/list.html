@@ -1,44 +1,40 @@
+
 <!DOCTYPE html>
-<html xmlns:th="http://www.thymeleaf.org">
-<head th:replace="admin/layout :: head(${pageTitle})"></head>
-<body>
-<div th:replace="admin/layout :: layout(~{::section})">
-  <section>
-    <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
-      <div>
-        <div class="h5 mb-0">Parents</div>
-        <div class="text-muted small">Manage parents.</div>
-      </div>
-      <div class="d-flex gap-2">
-        <input id="parentSearch" class="form-control" placeholder="Search…" style="min-width: 220px"/>
-        <a class="btn btn-primary" th:href="@{/admin/view/parents/new}"><i class="fa-solid fa-plus me-2"></i>Add</a>
-      </div>
-    </div>
+<html lang="en" xmlns:th="http://www.thymeleaf.org" th:replace="~{admin/fragments/layout :: layout(${pageTitle}, ~{::section})}">
+<section>
+    <div class="card shadow-sm border-0">
+        <div class="card-body">
+            <div class="d-flex justify-content-between align-items-center mb-3">
+                <h2 class="h6 mb-0">Parents</h2>
+                <a class="btn btn-sm btn-primary" th:href="@{/admin/view/parents/new}">Add parent</a>
+            </div>
 
-    <div class="card fa-card">
-      <div class="table-responsive">
-        <table id="parentsTable" class="table table-hover align-middle mb-0">
-          <thead>
-          <tr>
-            <th>Name</th>
-            <th>Email</th>
-            <th>Children</th>
-            <th class="text-end">Actions</th>
-          </tr>
-          </thead>
-          <tbody>
-          <tr><td colspan="4" class="text-center text-muted py-4">Loading…</td></tr>
-          </tbody>
-        </table>
-      </div>
+            <div class="table-responsive">
+                <table class="table table-hover align-middle" data-fa-search="#globalSearch">
+                    <thead class="table-light">
+                    <tr>
+                        <th>ID</th>
+                        <th>Name</th>
+                        <th>Email</th>
+                        <th>Phone</th>
+                        <th>Children</th>
+                    </tr>
+                    </thead>
+                    <tbody>
+                    <tr th:each="p : ${parents}">
+                        <td class="text-muted" th:text="${p.id}">1</td>
+                        <td th:text="${p.name}">Name</td>
+                        <td th:text="${p.email}">email</td>
+                        <td th:text="${p.phone}">—</td>
+                        <td><span class="badge text-bg-light" th:text="${p.childrenCount}">0</span></td>
+                    </tr>
+                    <tr th:if="${parents == null or #lists.isEmpty(parents)}">
+                        <td colspan="5" class="text-center text-muted py-4">No parents found.</td>
+                    </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
     </div>
-
-    <script th:src="@{/js/pages/parents.js}"></script>
-  </section>
-</div>
-</body>
+</section>
 </html>
-
-
-
-

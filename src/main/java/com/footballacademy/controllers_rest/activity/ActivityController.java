@@ -67,8 +67,8 @@ public class ActivityController {
         if (auth != null) {
           boolean isTrainer = auth.getAuthorities() != null && auth.getAuthorities().stream().anyMatch(a -> a.getAuthority().equals("ROLE_TRAINER") || a.getAuthority().equals("TRAINER"));
           if (isTrainer) {
-            java.time.LocalDate d = java.time.LocalDate.parse(activity.getDate().toString());
-            java.time.LocalDate now = java.time.LocalDate.now();
+            LocalDate d = LocalDate.parse(activity.getDate().toString());
+            LocalDate now = LocalDate.now();
             if (d.getYear() != now.getYear() || d.getMonthValue() != now.getMonthValue()) {
               throw new RuntimeException("Trainer can only add activities for the current month");
             }
@@ -193,9 +193,3 @@ public class ActivityController {
         }
     }
 }
-
-
-
-
-
-

@@ -1,6 +1,8 @@
+
 package com.footballacademy.controllers_mvc;
 
 import com.footballacademy.security.UserPrincipal;
+import com.footballacademy.services.admin.AdminService;
 import com.footballacademy.util.MediaUrlUtil;
 import jakarta.servlet.http.HttpServletRequest;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
@@ -12,7 +14,11 @@ import org.springframework.web.bind.annotation.*;
 @RequestMapping("/admin/view")
 public class UsersViewController {
 
-    // Removed: @GetMapping("/users") list() — AdminPagesController serves the list page.
+    private final AdminService adminService;
+
+    public UsersViewController(AdminService adminService) {
+        this.adminService = adminService;
+    }
 
     @GetMapping("/users/new")
     public String create(@AuthenticationPrincipal UserPrincipal principal,
@@ -24,6 +30,7 @@ public class UsersViewController {
         model.addAttribute("pageTitle", "Add User");
         model.addAttribute("user", principal.getUser());
         model.addAttribute("editId", null);
+        model.addAttribute("userForm", null);
         return "admin/users/form";
     }
 
@@ -38,10 +45,7 @@ public class UsersViewController {
         model.addAttribute("pageTitle", "Edit User");
         model.addAttribute("user", principal.getUser());
         model.addAttribute("editId", id);
+        model.addAttribute("userForm", adminService.getUserWithRoleEntity(id).getUser());
         return "admin/users/form";
     }
 }
-
-
-
-

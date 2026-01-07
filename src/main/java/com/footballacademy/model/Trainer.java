@@ -53,9 +53,3 @@ public class Trainer {
     public Division getDivision() { return division; }
     public void setDivision(Division division) { this.division = division; }
 }
-
-
-
-
-
-

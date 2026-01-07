@@ -24,4 +24,3 @@ public record PlayerCombinedDTO(
         Long parentId,
         Long trainerId
 ) {}
-

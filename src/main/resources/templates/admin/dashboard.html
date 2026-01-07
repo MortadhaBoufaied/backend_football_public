@@ -1,97 +1,74 @@
+
 <!DOCTYPE html>
-<html lang="en" xmlns:th="http://www.thymeleaf.org">
-<head th:replace="admin/layout :: head(${pageTitle})"></head>
-<body>
-<div th:replace="admin/layout :: layout(~{::section})">
-  <section>
+<html lang="en" xmlns:th="http://www.thymeleaf.org" th:replace="~{admin/fragments/layout :: layout(${pageTitle}, ~{::section})}">
+<section>
     <div class="row g-3">
-      <div class="col-12 col-md-6 col-xl-3">
-        <div class="card fa-card">
-          <div class="card-body">
-            <div class="d-flex justify-content-between align-items-center">
-              <div>
-                <div class="text-muted small">Total Players</div>
-                <div class="h4 mb-0" id="kpiPlayers">—</div>
-              </div>
-              <div class="fa-kpi-icon bg-primary"><i class="fa-solid fa-people-group"></i></div>
+        <div class="col-12 col-md-6 col-xl-3">
+            <div class="card kpi shadow-sm border-0">
+                <div class="card-body">
+                    <div class="kpi-label">Monthly revenue</div>
+                    <div class="kpi-value" th:text="${monthlyRevenue != null ? monthlyRevenue : 0}">$0</div>
+                    <div class="kpi-sub">Payments this month</div>
+                </div>
             </div>
-          </div>
         </div>
-      </div>
-      <div class="col-12 col-md-6 col-xl-3">
-        <div class="card fa-card">
-          <div class="card-body">
-            <div class="d-flex justify-content-between align-items-center">
-              <div>
-                <div class="text-muted small">Coaches</div>
-                <div class="h4 mb-0" id="kpiCoaches">—</div>
-              </div>
-              <div class="fa-kpi-icon bg-success"><i class="fa-solid fa-person-chalkboard"></i></div>
+        <div class="col-12 col-md-6 col-xl-3">
+            <div class="card kpi shadow-sm border-0">
+                <div class="card-body">
+                    <div class="kpi-label">Pending payments</div>
+                    <div class="kpi-value" th:text="${pendingPayments != null ? pendingPayments.size() : 0}">0</div>
+                    <div class="kpi-sub">Awaiting confirmation</div>
+                </div>
             </div>
-          </div>
         </div>
-      </div>
-      <div class="col-12 col-md-6 col-xl-3">
-        <div class="card fa-card">
-          <div class="card-body">
-            <div class="d-flex justify-content-between align-items-center">
-              <div>
-                <div class="text-muted small">Pending Payments</div>
-                <div class="h4 mb-0" id="kpiPending">—</div>
-              </div>
-              <div class="fa-kpi-icon bg-warning"><i class="fa-solid fa-credit-card"></i></div>
+        <div class="col-12 col-md-6 col-xl-3">
+            <div class="card kpi shadow-sm border-0">
+                <div class="card-body">
+                    <div class="kpi-label">Overdue</div>
+                    <div class="kpi-value" th:text="${overduePayments != null ? overduePayments.size() : 0}">0</div>
+                    <div class="kpi-sub">Needs follow-up</div>
+                </div>
             </div>
-          </div>
         </div>
-      </div>
-      <div class="col-12 col-md-6 col-xl-3">
-        <div class="card fa-card">
-          <div class="card-body">
-            <div class="d-flex justify-content-between align-items-center">
-              <div>
-                <div class="text-muted small">Unread Notifications</div>
-                <div class="h4 mb-0" id="kpiNotif">—</div>
-              </div>
-              <div class="fa-kpi-icon bg-danger"><i class="fa-solid fa-bell"></i></div>
+        <div class="col-12 col-md-6 col-xl-3">
+            <div class="card kpi shadow-sm border-0">
+                <div class="card-body">
+                    <div class="kpi-label">Unread notifications</div>
+                    <div class="kpi-value" th:text="${unreadCount != null ? unreadCount : 0}">0</div>
+                    <div class="kpi-sub">Your inbox</div>
+                </div>
             </div>
-          </div>
         </div>
-      </div>
     </div>
 
     <div class="row g-3 mt-1">
-      <div class="col-12 col-xl-8">
-        <div class="card fa-card">
-          <div class="card-header bg-transparent border-0 fw-semibold">Activity Overview</div>
-          <div class="card-body">
-            <div class="text-muted small">This panel is ready. Connect it to your API if needed.</div>
-            <div class="mt-3 p-4 border rounded-3" style="border-color: rgba(255,255,255,.08) !important;">
-              <div class="fw-semibold">Charts Ready</div>
-              <div class="text-muted">Add your stats endpoints to populate.</div>
+        <div class="col-12 col-lg-7">
+            <div class="card shadow-sm border-0">
+                <div class="card-body">
+                    <div class="d-flex justify-content-between align-items-center mb-2">
+                        <h2 class="h6 mb-0">Quick actions</h2>
+                    </div>
+                    <div class="d-flex flex-wrap gap-2">
+                        <a class="btn btn-outline-primary" th:href="@{/admin/view/players/new}">Add player</a>
+                        <a class="btn btn-outline-primary" th:href="@{/admin/view/activities/new}">Add activity</a>
+                        <a class="btn btn-outline-primary" th:href="@{/admin/view/payments}">View payments</a>
+                        <a class="btn btn-outline-primary" th:href="@{/admin/view/academy-info}">Academy settings</a>
+                    </div>
+                </div>
             </div>
-          </div>
         </div>
-      </div>
-      <div class="col-12 col-xl-4">
-        <div class="card fa-card">
-          <div class="card-header bg-transparent border-0 fw-semibold">Quick Actions</div>
-          <div class="card-body d-grid gap-2">
-            <a class="btn btn-primary" th:href="@{/admin/view/players/new}"><i class="fa-solid fa-plus me-2"></i>Add Player</a>
-            <a class="btn btn-outline-light" th:href="@{/admin/view/payments/overview}"><i class="fa-solid fa-wallet me-2"></i>Payments Overview</a>
-            <a class="btn btn-outline-light" th:href="@{/admin/view/calendar}"><i class="fa-solid fa-calendar-days me-2"></i>Open Calendar</a>
-          </div>
+        <div class="col-12 col-lg-5">
+            <div class="card shadow-sm border-0">
+                <div class="card-body">
+                    <h2 class="h6">Tips</h2>
+                    <ul class="small text-muted mb-0">
+                        <li>Static assets now use <code>/css/**</code> and are whitelisted in security.</li>
+                        <li>Use the Calendar page to view upcoming activities.</li>
+                        <li>Notifications are scoped to the logged-in user.</li>
+                    </ul>
+                </div>
+            </div>
         </div>
-      </div>
     </div>
-
-    <script th:src="@{/js/pages/dashboard.js}"></script>
-  </section>
-</div>
-</body>
+</section>
 </html>
-
-
-
-
-
-

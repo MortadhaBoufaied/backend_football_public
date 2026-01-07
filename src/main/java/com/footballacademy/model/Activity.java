@@ -54,9 +54,3 @@ public class Activity {
     public String getLieu() { return lieu; }
     public void setLieu(String lieu) { this.lieu = lieu; }
 }
-
-
-
-
-
-

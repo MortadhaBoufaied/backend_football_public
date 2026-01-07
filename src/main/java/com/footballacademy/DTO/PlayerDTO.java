@@ -4,8 +4,7 @@ public class PlayerDTO {
 
     private Long id;
     private String nom;
-    private String position;
-    private int age;
+    private String position;    private int age;
     private boolean paid;
     private String imageUrl;
 
@@ -30,9 +29,3 @@ public class PlayerDTO {
     public String getImageUrl() { return imageUrl; }
     public void setImageUrl(String imageUrl) { this.imageUrl = imageUrl; }
 }
-
-
-
-
-
-

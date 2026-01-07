@@ -1,3 +1,4 @@
+
 package com.footballacademy.config.data;
 
 import com.footballacademy.model.Role;
@@ -22,13 +23,11 @@ public class DataInitializer implements CommandLineRunner {
     private final RoleService roleService;
     private final DivisionRepository divisionRepository;
 
-    public DataInitializer(
-            RoleRepository roleRepository,
-            UserRepository userRepository,
-            PasswordEncoder passwordEncoder,
-            RoleService roleService,
-            DivisionRepository divisionRepository
-    ) {
+    public DataInitializer(RoleRepository roleRepository,
+                           UserRepository userRepository,
+                           PasswordEncoder passwordEncoder,
+                           RoleService roleService,
+                           DivisionRepository divisionRepository) {
         this.roleRepository = roleRepository;
         this.userRepository = userRepository;
         this.passwordEncoder = passwordEncoder;
@@ -41,7 +40,6 @@ public class DataInitializer implements CommandLineRunner {
         initializeRoles();
         initializeAdminUser();
         initializeDivisions();
-        //resetAllUserPasswords();
         System.out.println("✅ Data initialization completed!");
     }
 
@@ -52,9 +50,8 @@ public class DataInitializer implements CommandLineRunner {
                 Role role = new Role(roleName);
                 roleRepository.save(role);
                 System.out.println("✅ Created role: " + roleName);
-            } else {
-                System.out.println("✅ Role already exists: " + roleName);
             }
+            // Removed else block to avoid printing when role exists
         }
     }
 
@@ -83,16 +80,13 @@ public class DataInitializer implements CommandLineRunner {
 
             if (!hasAdminRole) {
                 adminUser.getRoles().add(adminRole);
-                adminUser = userRepository.save(adminUser);
+                userRepository.save(adminUser);
                 System.out.println("✅ Admin user role repaired: ADMIN mapped in user_roles");
-            } else {
-                System.out.println("✅ Admin user already has ADMIN role");
             }
-
             try {
                 roleService.createRoleSpecificEntity(adminUser);
-            } catch (Exception e) {
-                System.out.println("ℹ️ Admin entity already present (or created): " + e.getMessage());
+            } catch (Exception ignored) {
+                // Removed info print for existing entity
             }
         }
     }
@@ -132,33 +126,7 @@ public class DataInitializer implements CommandLineRunner {
                 Division newDiv = new Division(d.nom(), d.cat());
                 divisionRepository.save(newDiv);
                 System.out.println("✅ Created division: " + d.nom() + " — " + d.cat());
-            } else {
-                System.out.println("ℹ️ Division already exists: " + d.nom() + " — " + d.cat());
             }
         }
-
-        System.out.println("✅ Divisions initialization done.");
     }
-
-    /**
-     * Reset passwords of all users to "admin123"
-
-    private void resetAllUserPasswords() {
-        String defaultPassword = "admin123";
-        Iterable<User> allUsers = userRepository.findAll();
-
-        for (User user : allUsers) {
-            user.setMdp(passwordEncoder.encode(defaultPassword));
-            userRepository.save(user);
-            System.out.println("🔑 Password reset for user: " + user.getEmail());
-        }
-
-        System.out.println("✅ All user passwords reset to 'admin123'");
-    }  */
 }
-
-
-
-
-
-

@@ -18,9 +18,3 @@ public interface MessageRepository extends JpaRepository<Message, Long> {
 
     List<Message> findByConversationIdAndReceiverIdAndReadFalse(Long conversationId, Long receiverId);
 }
-
-
-
-
-
-

@@ -397,9 +397,3 @@ function handleQuickAction(action) {
 // Make functions available globally
 window.loadDashboardData = loadDashboardData;
 window.handleQuickAction = handleQuickAction;
-
-
-
-
-
-

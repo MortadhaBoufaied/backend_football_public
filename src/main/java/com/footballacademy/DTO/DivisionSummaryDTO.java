@@ -36,9 +36,3 @@ public class DivisionSummaryDTO {
     public Double getAverageAge() { return averageAge; }
     public void setAverageAge(Double averageAge) { this.averageAge = averageAge; }
 }
-
-
-
-
-
-

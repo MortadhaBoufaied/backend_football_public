@@ -7,9 +7,3 @@ public record UserMiniDTO(
         String tel,
         String mainRole
 ) {}
-
-
-
-
-
-

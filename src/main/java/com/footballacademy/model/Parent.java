@@ -43,9 +43,3 @@ public class Parent {
         player.setParent(null);
     }
 }
-
-
-
-
-
-

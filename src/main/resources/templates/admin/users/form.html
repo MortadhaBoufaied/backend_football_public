@@ -1,107 +1,43 @@
+
 <!DOCTYPE html>
-<html lang="en" xmlns:th="http://www.thymeleaf.org"
-      th:replace="~{admin/layout :: layout(pageTitle=${user?.id ? 'Edit User' : 'Add User'}, content=~{::content})}">
-<body>
-<th:block th:fragment="content">
-    <div class="card">
-        <div class="card-header">
-            <h5 class="mb-0" th:text="${user?.id ? 'Edit User' : 'Add New User'}">Add New User</h5>
-        </div>
-        <div class="card-body">
-            <form id="mainForm" data-ajax="true" data-redirect="/admin/view/users" th:attr="action=${editId != null} ? '/api/admin/users/' + ${editId} : '/api/admin/users', data-method=${editId != null} ? 'PUT' : 'POST', data-load-url=${editId != null} ? '/api/admin/users/' + ${editId} : null" method="post">
-
-                <div class="row">
-                    <div class="col-md-6">
-                        <div class="mb-3">
-                            <label for="nom" class="form-label">Full Name *</label>
-                            <input type="text" class="form-control" id="nom" th:field="*{nom}" required>
-                            <div class="invalid-feedback">Please provide a valid name.</div>
+<html lang="en" xmlns:th="http://www.thymeleaf.org" th:replace="~{admin/fragments/layout :: layout(${pageTitle}, ~{::section})}">
+<section>
+    <div class="row justify-content-center">
+        <div class="col-12 col-lg-8">
+            <div class="card shadow-sm border-0">
+                <div class="card-body p-4">
+                    <form method="post" th:action="${editId != null} ? @{/admin/users/{id}(id=${editId})} : @{/admin/users}">
+                        <div class="row g-3">
+                            <div class="col-12 col-md-6">
+                                <label class="form-label">Name</label>
+                                <input class="form-control" name="nom" th:value="${userForm != null ? userForm.nom : ''}" required />
+                            </div>
+                            <div class="col-12 col-md-6">
+                                <label class="form-label">Email</label>
+                                <input class="form-control" name="email" type="email" th:value="${userForm != null ? userForm.email : ''}" required />
+                            </div>
+                            <div class="col-12 col-md-6" th:if="${editId == null}">
+                                <label class="form-label">Password</label>
+                                <input class="form-control" name="mdp" type="password" placeholder="Set an initial password" />
+                            </div>
+                            <div class="col-12 col-md-6">
+                                <label class="form-label">Main role</label>
+                                <select class="form-select" name="mainRole" th:value="${userForm != null ? userForm.mainRole : 'PLAYER'}">
+                                    <option value="PLAYER">PLAYER</option>
+                                    <option value="PARENT">PARENT</option>
+                                    <option value="TRAINER">TRAINER</option>
+                                    <option value="ADMIN">ADMIN</option>
+                                </select>
+                            </div>
                         </div>
-                    </div>
-                    <div class="col-md-6">
-                        <div class="mb-3">
-                            <label for="email" class="form-label">Email *</label>
-                            <input type="email" class="form-control" id="email" th:field="*{email}" required>
-                            <div class="invalid-feedback">Please provide a valid email.</div>
+                        <div class="d-flex gap-2 mt-4">
+                            <button class="btn btn-primary" type="submit">Save</button>
+                            <a class="btn btn-outline-secondary" th:href="@{/admin/view/users}">Cancel</a>
                         </div>
-                    </div>
+                    </form>
                 </div>
-
-                <div class="row">
-                    <div class="col-md-6">
-                        <div class="mb-3">
-                            <label for="tel" class="form-label">Phone</label>
-                            <input type="tel" class="form-control" id="tel" th:field="*{tel}">
-                        </div>
-                    </div>
-                    <div class="col-md-6">
-                        <div class="mb-3">
-                            <label for="dateNaiss" class="form-label">Date of Birth</label>
-                            <input type="date" class="form-control" id="dateNaiss" th:field="*{dateNaiss}">
-                        </div>
-                    </div>
-                </div>
-
-                <div class="row">
-                    <div class="col-md-6">
-                        <div class="mb-3">
-                            <label for="mainRole" class="form-label">Role *</label>
-                            <select class="form-select" id="mainRole" th:field="*{mainRole}" required>
-                                <option value="">Select Role</option>
-                                <option value="PLAYER">Player</option>
-                                <option value="PARENT">Parent</option>
-                                <option value="TRAINER">Trainer</option>
-                                <option value="ADMIN">Admin</option>
-                            </select>
-                        </div>
-                    </div>
-                    <div class="col-md-6">
-                        <div class="mb-3">
-                            <label for="mdp" class="form-label" th:text="${user?.id ? 'New Password' : 'Password *'}">Password</label>
-                            <input type="password" class="form-control" id="mdp" th:field="*{mdp}"
-                                   th:attr="${user?.id} ? '' : 'required'">
-                            <div class="form-text" th:if="${user?.id}">Leave blank to keep current password</div>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="mb-3">
-                    <label class="form-label">Additional Roles</label>
-                    <div class="form-check">
-                        <input class="form-check-input" type="checkbox" value="PLAYER" id="rolePlayer">
-                        <label class="form-check-label" for="rolePlayer">Player</label>
-                    </div>
-                    <div class="form-check">
-                        <input class="form-check-input" type="checkbox" value="PARENT" id="roleParent">
-                        <label class="form-check-label" for="roleParent">Parent</label>
-                    </div>
-                    <div class="form-check">
-                        <input class="form-check-input" type="checkbox" value="TRAINER" id="roleTrainer">
-                        <label class="form-check-label" for="roleTrainer">Trainer</label>
-                    </div>
-                    <div class="form-check">
-                        <input class="form-check-input" type="checkbox" value="ADMIN" id="roleAdmin">
-                        <label class="form-check-label" for="roleAdmin">Admin</label>
-                    </div>
-                </div>
-
-                <div class="d-flex justify-content-between">
-                    <a th:href="@{/admin/users}" class="btn btn-secondary">Cancel</a>
-                    <button type="submit" class="btn btn-primary">
-                        <i class="fas fa-save me-1"></i>
-                        <span th:text="${user?.id ? 'Update User' : 'Create User'}">Create User</span>
-                    </button>
-                </div>
-            </form>
+            </div>
         </div>
     </div>
-<script th:src="@{/js/pages/form_edit_loader.js}"></script>
-</th:block>
-</body>
+</section>
 </html>
-
-
-
-
-
-

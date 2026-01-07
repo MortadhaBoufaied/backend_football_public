@@ -1,51 +1,57 @@
+
 <!DOCTYPE html>
-<html xmlns:th="http://www.thymeleaf.org">
-<head th:replace="admin/layout :: head(${pageTitle})"></head>
-<body>
-<div th:replace="admin/layout :: layout(~{::section})">
-  <section>
-    <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
-      <div>
-        <div class="h5 mb-0">Players</div>
-        <div class="text-muted small">Manage players and view their profiles.</div>
-      </div>
-      <div class="d-flex gap-2">
-        <input id="playerSearch" class="form-control" placeholder="Search players…" style="min-width: 220px"/>
-        <select id="divisionFilter" class="form-select" style="min-width: 220px">
-  <option value="">All Divisions</option>
-</select>
-        <a class="btn btn-primary" th:href="@{/admin/view/players/new}"><i class="fa-solid fa-plus me-2"></i>Add</a>
-      </div>
-    </div>
+<html lang="en" xmlns:th="http://www.thymeleaf.org" th:replace="~{admin/fragments/layout :: layout(${pageTitle}, ~{::section})}">
+<section>
+    <div class="card shadow-sm border-0">
+        <div class="card-body">
+            <div class="d-flex justify-content-between align-items-center mb-3">
+                <h2 class="h6 mb-0">Players</h2>
+                <div class="d-flex gap-2">
+                    <a class="btn btn-sm btn-outline-secondary" th:href="@{/admin/view/players/stats}">Statistics</a>
+                    <a class="btn btn-sm btn-primary" th:href="@{/admin/view/players/new}">Add player</a>
+                </div>
+            </div>
 
-    <div class="card fa-card">
-      <div class="table-responsive">
-        <table class="table table-hover align-middle mb-0">
-          <thead>
-          <tr>
-            <th style="width:60px">Photo</th>
-            <th>Name</th>
-            <th>Position</th>
-            <th>Age</th>
-            <th>Division</th>
-            <th class="text-end">Actions</th>
-          </tr>
-          </thead>
-          <tbody id="playersTbody">
-          <tr><td colspan="6" class="text-center text-muted py-4">Loading…</td></tr>
-          </tbody>
-        </table>
-      </div>
+            <div class="table-responsive">
+                <table class="table table-hover align-middle" data-fa-search="#globalSearch">
+                    <thead class="table-light">
+                    <tr>
+                        <th>ID</th>
+                        <th>Player</th>
+                        <th>Position</th>
+                        <th>Division</th>
+                        <th>Paid</th>
+                        <th class="text-end">Actions</th>
+                    </tr>
+                    </thead>
+                    <tbody>
+                    <tr th:each="p : ${players}">
+                        <td class="text-muted" th:text="${p.id}">1</td>
+                        <td>
+                            <div class="d-flex align-items-center gap-2">
+                                <img class="avatar" th:src="${p.imageUrl}" alt="" onerror="this.src='/uploads/defaults/player.png'" />
+                                <div>
+                                    <div class="fw-semibold" th:text="${p.nom}">Name</div>
+                                    <div class="small text-muted" th:text="${p.email}">email</div>
+                                </div>
+                            </div>
+                        </td>
+                        <td th:text="${p.position}">—</td>
+                        <td th:text="${p.divisionId}">—</td>
+                        <td>
+                            <span class="badge" th:classappend="${p.paid} ? ' text-bg-success' : ' text-bg-warning'" th:text="${p.paid} ? 'PAID' : 'UNPAID'">—</span>
+                        </td>
+                        <td class="text-end">
+                            <a class="btn btn-sm btn-outline-secondary" th:href="@{/admin/view/players/{id}/edit(id=${p.id})}">Edit</a>
+                        </td>
+                    </tr>
+                    <tr th:if="${players == null or #lists.isEmpty(players)}">
+                        <td colspan="6" class="text-center text-muted py-4">No players found.</td>
+                    </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
     </div>
-
-    <script th:src="@{/js/pages/players.js}"></script>
-  </section>
-</div>
-</body>
+</section>
 </html>
-
-
-
-
-
-

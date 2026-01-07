@@ -173,9 +173,3 @@ public class PlayerRankingService {
         return Math.round(x * m) / m;
     }
 }
-
-
-
-
-
-

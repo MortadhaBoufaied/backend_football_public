@@ -28,9 +28,3 @@ public class DivisionDTOController {
         return service.getDetail(id);
     }
 }
-
-
-
-
-
-

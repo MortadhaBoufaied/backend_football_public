@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{admin/layout :: layout(pageTitle='Create Division', content=~{::content})}">
+<body>
+<th:block th:fragment="content">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <div>
+            <h4 class="mb-1" th:text="${pageTitle}">Create Division</h4>
+            <p class="text-muted mb-0" th:text="${pageTitle == 'Create Division' ? 'Create a new player division' : 'Update division information'}">
+                Create a new player division
+            </p>
+        </div>
+        <div>
+            <a th:href="@{/admin/divisions}" class="btn btn-outline-secondary">
+                <i class="fas fa-arrow-left me-2"></i>Back to Divisions
+            </a>
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col-lg-8">
+            <div class="card">
+                <div class="card-header">
+                    <h5 class="mb-0">Division Information</h5>
+                </div>
+                <div class="card-body">
+                    <form id="divisionForm" th:action="@{/divisions}" method="POST" data-ajax="true" data-redirect="/admin/divisions">
+                        <!-- Basic Information -->
+                        <h6 class="mb-3">Basic Information</h6>
+                        <div class="row g-3">
+                            <div class="col-md-6">
+                                <label class="form-label">Division Name <span class="text-danger">*</span></label>
+                                <input type="text" class="form-control" name="nom" required placeholder="e.g., U12 Red Team">
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label">Category <span class="text-danger">*</span></label>
+                                <select class="form-select" name="categorie" required>
+                                    <option value="">Select Category</option>
+                                    <option value="U6">U6 (4-6 years)</option>
+                                    <option value="U8">U8 (6-8 years)</option>
+                                    <option value="U10">U10 (8-10 years)</option>
+                                    <option value="U12">U12 (10-12 years)</option>
+                                    <option value="U14">U14 (12-14 years)</option>
+                                    <option value="U16">U16 (14-16 years)</option>
+                                    <option value="U18">U18 (16-18 years)</option>
+                                    <option value="Senior">Senior (18+ years)</option>
+                                </select>
+                            </div>
+                            <div class="col-12">
+                                <label class="form-label">Description</label>
+                                <textarea class="form-control" name="description" rows="3" placeholder="Describe the division's purpose and focus..."></textarea>
+                            </div>
+                        </div>
+
+                        <!-- Division Settings -->
+                        <hr class="my-4">
+                        <h6 class="mb-3">Division Settings</h6>
+                        <div class="row g-3">
+                            <div class="col-md-4">
+                                <label class="form-label">Maximum Players</label>
+                                <input type="number" class="form-control" name="maxPlayers" min="1" max="30" value="20">
+                                <div class="form-text">Recommended: 15-20 players per division</div>
+                            </div>
+                            <div class="col-md-4">
+                                <label class="form-label">Age Range</label>
+                                <div class="input-group">
+                                    <input type="number" class="form-control" name="minAge" min="4" max="18" placeholder="Min" value="10">
+                                    <span class="input-group-text">to</span>
+                                    <input type="number" class="form-control" name="maxAge" min="4" max="18" placeholder="Max" value="12">
+                                </div>
+                            </div>
+                            <div class="col-md-4">
+                                <label class="form-label">Skill Level</label>
+                                <select class="form-select" name="skillLevel">
+                                    <option value="beginner">Beginner</option>
+                                    <option value="intermediate" selected>Intermediate</option>
+                                    <option value="advanced">Advanced</option>
+                                    <option value="elite">Elite</option>
+                                </select>
+                            </div>
+                            <div class="col-12">
+                                <label class="form-label">Training Focus</label>
+                                <div class="row">
+                                    <div class="col-md-3 col-6 mb-2">
+                                        <div class="form-check">
+                                            <input class="form-check-input" type="checkbox" name="focusTechnical" id="focusTechnical" checked>
+                                            <label class="form-check-label" for="focusTechnical">Technical Skills</label>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-3 col-6 mb-2">
+                                        <div class="form-check">
+                                            <input class="form-check-input" type="checkbox" name="focusTactical" id="focusTactical">
+                                            <label class="form-check-label" for="focusTactical">Tactical</label>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-3 col-6 mb-2">
+                                        <div class="form-check">
+                                            <input class="form-check-input" type="checkbox" name="focusPhysical" id="focusPhysical">
+                                            <label class="form-check-label" for="focusPhysical">Physical</label>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-3 col-6 mb-2">
+                                        <div class="form-check">
+                                            <input class="form-check-input" type="checkbox" name="focusMental" id="focusMental">
+                                            <label class="form-check-label" for="focusMental">Mental</label>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Assign Trainers -->
+                        <hr class="my-4">
+                        <h6 class="mb-3">Assign Trainers</h6>
+                        <div class="row g-3">
+                            <div class="col-12">
+                                <label class="form-label">Primary Trainer</label>
+                                <select class="form-select" name="primaryTrainerId" id="primaryTrainerSelect">
+                                    <option value="">Select Primary Trainer</option>
+                                </select>
+                            </div>
+                            <div class="col-12">
+                                <label class="form-label">Assistant Trainers</label>
+                                <select class="form-select" name="assistantTrainerIds" multiple id="assistantTrainerSelect">
+                                    <option value="">Select Assistant Trainers</option>
+                                </select>
+                                <div class="form-text">Hold Ctrl to select multiple assistant trainers</div>
+                            </div>
+                        </div>
+
+                        <!-- Training Schedule -->
+                        <hr class="my-4">
+                        <h6 class="mb-3">Training Schedule</h6>
+                        <div class="row g-3">
+                            <div class="col-md-6">
+                                <label class="form-label">Training Days</label>
+                                <div class="row">
+                                    <div class="col-md-4 col-6 mb-2">
+                                        <div class="form-check">
+                                            <input class="form-check-input" type="checkbox" name="trainingDays" value="monday" id="trainMonday">
+                                            <label class="form-check-label" for="trainMonday">Monday</label>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-4 col-6 mb-2">
+                                        <div class="form-check">
+                                            <input class="form-check-input" type="checkbox" name="trainingDays" value="wednesday" id="trainWednesday">
+                                            <label class="form-check-label" for="trainWednesday">Wednesday</label>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-4 col-6 mb-2">
+                                        <div class="form-check">
+                                            <input class="form-check-input" type="checkbox" name="trainingDays" value="friday" id="trainFriday">
+                                            <label class="form-check-label" for="trainFriday">Friday</label>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-4 col-6 mb-2">
+                                        <div class="form-check">
+                                            <input class="form-check-input" type="checkbox" name="trainingDays" value="tuesday" id="trainTuesday">
+                                            <label class="form-check-label" for="trainTuesday">Tuesday</label>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-4 col-6 mb-2">
+                                        <div class="form-check">
+                                            <input class="form-check-input" type="checkbox" name="trainingDays" value="thursday" id="trainThursday">
+                                            <label class="form-check-label" for="trainThursday">Thursday</label>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-4 col-6 mb-2">
+                                        <div class="form-check">
+                                            <input class="form-check-input" type="checkbox" name="trainingDays" value="saturday" id="trainSaturday">
+                                            <label class="form-check-label" for="trainSaturday">Saturday</label>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label">Training Time</label>
+                                <div class="input-group">
+                                    <input type="time" class="form-control" name="trainingTime" value="17:00">
+                                    <span class="input-group-text">Duration</span>
+                                    <select class="form-select" name="trainingDuration">
+                                        <option value="60">1 hour</option>
+                                        <option value="90" selected>1.5 hours</option>
+                                        <option value="120">2 hours</option>
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Competition Settings -->
+                        <hr class="my-4">
+                        <h6 class="mb-3">Competition Settings</h6>
+                        <div class="row g-3">
+                            <div class="col-md-6">
+                                <label class="form-label">League Participation</label>
+                                <select class="form-select" name="leagueParticipation">
+                                    <option value="none">No League</option>
+                                    <option value="local">Local League</option>
+                                    <option value="regional">Regional League</option>
+                                    <option value="national">National League</option>
+                                </select>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label">Match Day</label>
+                                <select class="form-select" name="matchDay">
+                                    <option value="">No Regular Matches</option>
+                                    <option value="saturday">Saturday</option>
+                                    <option value="sunday">Sunday</option>
+                                </select>
+                            </div>
+                            <div class="col-12">
+                                <div class="form-check">
+                                    <input class="form-check-input" type="checkbox" name="competitive" id="competitive">
+                                    <label class="form-check-label" for="competitive">
+                                        This is a competitive division
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-lg-4">
+            <div class="card">
+                <div class="card-header">
+                    <h5 class="mb-0">Actions</h5>
+                </div>
+                <div class="card-body">
+                    <div class="d-grid gap-2">
+                        <button type="submit" form="divisionForm" class="btn btn-primary">
+                            <i class="fas fa-save me-2"></i>
+                            <span th:text="${pageTitle == 'Create Division' ? 'Create Division' : 'Update Division'}">Create Division</span>
+                        </button>
+                        <button type="reset" form="divisionForm" class="btn btn-outline-secondary">
+                            <i class="fas fa-redo me-2"></i>Reset Form
+                        </button>
+                        <a th:href="@{/admin/divisions}" class="btn btn-outline-danger">
+                            <i class="fas fa-times me-2"></i>Cancel
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card mt-4">
+                <div class="card-header">
+                    <h5 class="mb-0">Division Preview</h5>
+                </div>
+                <div class="card-body">
+                    <div id="divisionPreview" class="text-muted">
+                        Division details will appear here as you fill the form
+                    </div>
+                </div>
+            </div>
+
+            <div class="card mt-4">
+                <div class="card-header">
+                    <h5 class="mb-0">Age Group Guide</h5>
+                </div>
+                <div class="card-body">
+                    <div class="alert alert-info">
+                        <strong>U6-U8:</strong> Focus on fun, basic skills, and coordination
+                    </div>
+                    <div class="alert alert-success">
+                        <strong>U10-U12:</strong> Technical development and simple tactics
+                    </div>
+                    <div class="alert alert-warning">
+                        <strong>U14-U16:</strong> Advanced skills and complex tactics
+                    </div>
+                    <div class="alert alert-danger">
+                        <strong>U18-Senior:</strong> High-performance training and competition
+                    </div>
+                </div>
+            </div>
+
+            <!-- Available Players -->
+            <div class="card mt-4">
+                <div class="card-header">
+                    <h5 class="mb-0">Available Players</h5>
+                </div>
+                <div class="card-body">
+                    <div id="availablePlayers" class="text-muted">
+                        <div class="loading-spinner"></div>
+                        <p class="mt-2 mb-0">Loading player count...</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            loadTrainers();
+            loadAvailablePlayersCount();
+            setupFormListeners();
+        });
+
+        function setupFormListeners() {
+            const form = document.getElementById('divisionForm');
+            form.addEventListener('input', updatePreview);
+
+            // Category change handler
+            form.querySelector('select[name="categorie"]').addEventListener('change', function() {
+                updateAgeRangeFromCategory(this.value);
+                updatePreview();
+            });
+        }
+
+        async function loadTrainers() {
+            try {
+                const trainers = await AdminUtils.apiCall('/trainers');
+                const primarySelect = document.getElementById('primaryTrainerSelect');
+                const assistantSelect = document.getElementById('assistantTrainerSelect');
+
+                trainers.forEach(trainer => {
+                    const primaryOption = document.createElement('option');
+                    primaryOption.value = trainer.id;
+                    primaryOption.textContent = trainer.user?.nom || `Trainer ${trainer.id}`;
+                    primarySelect.appendChild(primaryOption);
+
+                    const assistantOption = document.createElement('option');
+                    assistantOption.value = trainer.id;
+                    assistantOption.textContent = trainer.user?.nom || `Trainer ${trainer.id}`;
+                    assistantSelect.appendChild(assistantOption);
+                });
+            } catch (error) {
+                console.error('Failed to load trainers:', error);
+            }
+        }
+
+        async function loadAvailablePlayersCount() {
+            try {
+                const players = await AdminUtils.apiCall('/players');
+                const unassignedPlayers = players.filter(p => !p.division);
+
+                document.getElementById('availablePlayers').innerHTML = `
+                        <div class="text-center">
+                            <div class="h4 text-primary">${unassignedPlayers.length}</div>
+                            <p class="text-muted mb-0">Unassigned players available</p>
+                            <small class="text-muted">These players can be added to the new division</small>
+                        </div>
+                    `;
+            } catch (error) {
+                console.error('Failed to load players count:', error);
+                document.getElementById('availablePlayers').innerHTML = `
+                        <div class="text-center text-muted">
+                            <i class="fas fa-exclamation-triangle"></i>
+                            <p class="mt-2 mb-0">Failed to load player data</p>
+                        </div>
+                    `;
+            }
+        }
+
+        function updateAgeRangeFromCategory(category) {
+            const ageRanges = {
+                'U6': { min: 4, max: 6 },
+                'U8': { min: 6, max: 8 },
+                'U10': { min: 8, max: 10 },
+                'U12': { min: 10, max: 12 },
+                'U14': { min: 12, max: 14 },
+                'U16': { min: 14, max: 16 },
+                'U18': { min: 16, max: 18 },
+                'Senior': { min: 18, max: 99 }
+            };
+
+            const range = ageRanges[category];
+            if (range) {
+                document.querySelector('input[name="minAge"]').value = range.min;
+                document.querySelector('input[name="maxAge"]').value = range.max;
+            }
+        }
+
+        function updatePreview() {
+            const form = document.getElementById('divisionForm');
+            const formData = new FormData(form);
+            const preview = document.getElementById('divisionPreview');
+
+            const name = formData.get('nom') || 'Unnamed Division';
+            const category = formData.get('categorie') || 'No category';
+            const description = formData.get('description') || 'No description provided';
+            const maxPlayers = formData.get('maxPlayers') || '20';
+            const skillLevel = formData.get('skillLevel') || 'intermediate';
+
+            preview.innerHTML = `
+                    <strong>${name}</strong><br>
+                    <span class="badge bg-${getCategoryColor(category)}">${category}</span>
+                    <span class="badge bg-secondary ms-1">${skillLevel}</span>
+                    <br><br>
+                    <small class="text-muted">${description}</small>
+                    <br><br>
+                    <i class="fas fa-users me-1"></i> Max ${maxPlayers} players<br>
+                    <i class="fas fa-child me-1"></i> Ages ${formData.get('minAge') || '0'}-${formData.get('maxAge') || '0'}
+                `;
+        }
+
+        function getCategoryColor(category) {
+            const colors = {
+                'U6': 'info',
+                'U8': 'primary',
+                'U10': 'success',
+                'U12': 'warning',
+                'U14': 'danger',
+                'U16': 'secondary',
+                'U18': 'dark',
+                'Senior': 'dark'
+            };
+            return colors[category] || 'light';
+        }
+    </script>
+</th:block>
+</body>
+</html>
+
+
+
+
+
+

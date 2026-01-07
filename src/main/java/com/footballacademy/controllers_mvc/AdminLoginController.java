@@ -88,9 +88,3 @@ public class AdminLoginController {
         return "redirect:/admin/view/auth/login";
     }
 }
-
-
-
-
-
-
